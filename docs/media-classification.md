@@ -204,3 +204,27 @@ is inferred.
 All four photos now appear in both California Style galleries, and the landscape
 `after-2.webp` is the dedicated page cover. Original files remain unchanged. The
 older wide gray-house driveway already in the collection is a separate project.
+
+## November 26 porch remodeling update
+
+The professional profile published the two public photos on November 24, 2026
+at 2:42 p.m. Eastern and the public project post at 6:09 p.m. Eastern. The
+post identifies the small demolition as the start of a remodel. The matching
+siding, windows and porch cover tie the photos and clips to one project.
+These are source publication times. The work is shown in progress.
+
+- Story: `porch-remodeling-20261124`
+- Original post `1513023950678838`, verified November 25: https://www.facebook.com/EdgarAguilarEBC/posts/pfbid0rUVsy4jfjnvXEE2C1H6wgAuV1jznLxSBn75ZqRanbjWyTxCwpvvPupgt1vcvYNHhl
+- Photo `1512885514026015`, verified November 26: https://www.facebook.com/photo/?fbid=1512885514026015
+- Photo `1512885497359350`, verified November 26: https://www.facebook.com/photo/?fbid=1512885497359350
+
+The two WebP derivatives retain the full frames at 720 × 960 and use only
+orientation, compression and metadata removal. The two public videos are
+linked at their Facebook URLs.
+
+| Verified public source | Display asset or link |
+| --- | --- |
+| Photo `1512885514026015` | `assets/images/journal-20261124/porch-demolition.webp` |
+| Photo `1512885497359350` | `assets/images/journal-20261124/porch-material-removal.webp` |
+| Video `1131004362980368` | https://www.facebook.com/100059137420359/videos/1131004362980368/ |
+| Video `2336929680427447` | https://www.facebook.com/100059137420359/videos/2336929680427447/ |

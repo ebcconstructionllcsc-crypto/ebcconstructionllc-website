@@ -9,6 +9,7 @@ const services = {
   concrete: ['Concrete', 'Concreto'],
   walls: ['Retaining walls', 'Muros de contención'],
   decks: ['Decks', 'Decks'],
+  remodeling: ['Remodeling', 'Remodelación'],
   landscaping: ['Landscaping', 'Paisajismo'],
   welding: ['Welding', 'Soldadura']
 };
@@ -77,7 +78,7 @@ export function renderProjectCatalog(stories) {
   <div class="shell">
     <div class="project-catalog-heading"><div class="kicker" ${translated('The project collection', 'Nuestra colección de proyectos')}>The project collection</div>
       <h2 id="project-catalog-title" class="display" ${translated('Find a project like yours.', 'Encuentra un proyecto como el tuyo.')}>Find a project like yours.</h2>
-      <p class="lead" ${translated('Explore our concrete, walls, decks, landscaping and welding. Open each project to see its photos and videos.', 'Explora nuestros trabajos de concreto, muros, decks, paisajismo y soldadura. Abre cada proyecto para ver sus fotos y videos.')}>Explore our concrete, walls, decks, landscaping and welding. Open each project to see its photos and videos.</p>
+      <p class="lead" ${translated('Explore our concrete, walls, decks, remodeling, landscaping and welding. Open each project to see its photos and videos.', 'Explora nuestros trabajos de concreto, muros, decks, remodelación, paisajismo y soldadura. Abre cada proyecto para ver sus fotos y videos.')}>Explore our concrete, walls, decks, remodeling, landscaping and welding. Open each project to see its photos and videos.</p>
     </div>
     <div class="project-catalog-toolbar">
       <div class="project-catalog-filters" data-catalog-filters hidden role="group" aria-label="Filter projects by service" data-en-aria-label="Filter projects by service" data-es-aria-label="Filtrar proyectos por servicio">

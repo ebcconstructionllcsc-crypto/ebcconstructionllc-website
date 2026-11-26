@@ -15,7 +15,7 @@
   const typeButtons = [...document.querySelectorAll('[data-news-type]')];
   const lang = () => document.documentElement.lang === 'es' ? 'es' : 'en';
   const text = (en, es) => lang() === 'es' ? es : en;
-  const known = ['all', 'concrete', 'landscaping', 'walls', 'decks', 'welding'];
+  const known = serviceButtons.map(button => button.dataset.newsService);
   let service = known.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'all';
   let type = 'all', current = null, index = 0, origin = null, swipeX = null;
   function filter(updateURL = true) {
