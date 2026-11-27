@@ -228,3 +228,20 @@ linked at their Facebook URLs.
 | Photo `1512885497359350` | `assets/images/journal-20261124/porch-material-removal.webp` |
 | Video `1131004362980368` | https://www.facebook.com/100059137420359/videos/1131004362980368/ |
 | Video `2336929680427447` | https://www.facebook.com/100059137420359/videos/2336929680427447/ |
+
+## November 27 concrete pour update
+
+The public reel [4755043714784914](https://www.facebook.com/reel/4755043714784914/) on the EdgarAguilarEBC
+profile was published November 26, 2026 at 1:44 p.m. Eastern and verified
+November 27. It supplies the video and cover for `concrete-pour-20261126`.
+The EBC Page reel `1178756861472548` shows the same pour and was not added
+as a second story. Compared the block wall, red outbuilding and placement
+area with the existing journal galleries, including archive stories.
+
+The reel documents placement and leveling in progress. It does not establish
+where or when the work was completed, whether EBC built the adjacent wall,
+or the finished joint pattern.
+
+The public reel poster is stored as `assets/images/journal-20261126/concrete-pour.webp`:
+960 × 1707 WebP with only orientation, compression and metadata removal.
+The original reel is linked on Facebook. No local video was added.
