@@ -1,0 +1,11 @@
+.recent-cali { margin: 0 0 2.5rem; }
+.recent-cali h2 { font: 400 clamp(1.7rem,4vw,2.7rem)/1.1 Georgia,serif; margin: 0 0 1rem; }
+.recent-cali-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1rem,3vw,2rem); }
+.recent-cali-grid > * { display:block; min-width:0; scroll-margin-top:9rem; }
+.recent-cali-grid img,.recent-cali-grid video { width:100%; display:block; background:#191815; border-radius:6px; }
+.recent-cali-grid img { height:clamp(165px,23vw,310px); object-fit:cover; }
+.recent-cali-grid video { height:clamp(330px,51vw,560px); object-fit:contain; }
+.recent-cali-grid h3 { font:400 1.5rem/1.15 Georgia,serif; margin:1rem 0 .4rem; }
+.recent-cali-grid p { margin:0; max-width:46ch; }
+.recent-cali-grid a span { text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:580px){.recent-cali-grid { grid-template-columns:1fr; } }
