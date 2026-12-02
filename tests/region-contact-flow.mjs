@@ -27,7 +27,17 @@ for(const f of counties){
 for(const f of fs.readdirSync('.').filter(x=>x.endsWith('.html'))){
  const dom=new JSDOM(fs.readFileSync(f,'utf8')),d=dom.window.document;
  for(const a of d.querySelectorAll('a[href="tel:+18644502954"]'))assert.equal(a.nextElementSibling?.getAttribute('href'),'tel:+18648673397',f+': adjacent team contact');
- const bar=d.querySelector('.mobile-actions');assert.equal(bar.querySelectorAll('a').length,4,f+': mobile bar');assert.equal(bar.querySelector('a[href="tel:+18644502954"]').textContent,'☎ Edgar');assert.equal(bar.querySelector('a[href="tel:+18648673397"]').textContent,'☎ Noemí');
+ const bar = d.querySelector('nav.mobile-actions[data-es-aria-label]');
+ const actions = [...bar.querySelectorAll('a')];
+ assert.deepEqual(actions.map(link => link.getAttribute('href')), [
+   'contact.html#estimate-form', 'tel:+18644502954', 'tel:+18648673397', 'sms:+18644502954'
+ ], f + ': mobile contact destinations');
+ assert.equal(actions[1].textContent.trim(), 'Edgar');
+ assert.equal(actions[2].textContent.trim(), 'Noemí EN');
+ for (const link of actions) {
+   assert.ok(link.dataset.enAriaLabel && link.dataset.esAriaLabel, f + ': accessible action in both languages');
+   assert.ok(link.querySelector('svg[aria-hidden="true"]'), f + ': decorative line icon');
+ }
  for(const s of d.querySelectorAll('script,style'))s.remove();assert.ok(!/english (and|or) spanish|inglés (y|o) español|bilingual|bilingüe/i.test(d.documentElement.outerHTML),f+': no staff language claims');dom.window.close();
 }
 for(const query of ['?area=PRIVATE','?area=__proto__','?area=constructor']){

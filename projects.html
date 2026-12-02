@@ -26,7 +26,7 @@
 
   <link rel="stylesheet" href="assets/modern-site.css?v=20261004">
   <link rel="stylesheet" href="assets/site-completion.css?v=20261005c">
-  <link rel="stylesheet" href="assets/public-quality.css?v=20261104-team">
+  <link rel="stylesheet" href="assets/public-quality.css?v=20261202-actions">
   <link rel="stylesheet" href="assets/work-gallery.css?v=20261006c">
 <link rel="stylesheet" href="assets/project-cards.css?v=20261012">
   <link rel="stylesheet" href="assets/california-style.css?v=20261117-diamonds">
@@ -55,7 +55,7 @@
           <button type="button" lang="es" aria-label="Español" data-lang-btn="es">ES</button>
         </div>
       </nav>
-      <button class="menu-btn" type="button" aria-controls="primary-navigation" aria-label="Open menu" aria-expanded="false">☰</button>
+      <button class="menu-btn" type="button" aria-controls="primary-navigation" aria-label="Open menu" aria-expanded="false">Menu</button>
     </div>
   </header>
 
@@ -729,12 +729,14 @@
     <div class="shell footer-bottom">© <span id="year"></span> EBC Construction LLC</div>
   </footer>
 
-  <div class="mobile-actions" aria-label="Quick contact"><a href="contact.html#estimate-form" data-en="Estimate" data-es="Estimado">Estimate</a>
-    <a href="tel:+18644502954" data-en="☎ Edgar" data-es="☎ Edgar" aria-label="Call Edgar at (864) 450-2954, the main EBC number" data-en-aria-label="Call Edgar at (864) 450-2954, the main EBC number" data-es-aria-label="Llama a Edgar al (864) 450-2954, número principal de EBC">☎ Edgar</a> <a href="tel:+18648673397" data-en="☎ Noemí" data-es="☎ Noemí" aria-label="Call Noemí at (864) 867-3397 for help in English" data-en-aria-label="Call Noemí at (864) 867-3397 for help in English" data-es-aria-label="Llama a Noemí al (864) 867-3397 para atención en inglés">☎ Noemí</a>
-    <a href="sms:+18644502954" data-en="Text" data-es="Mensaje">Text</a>
-  </div>
+  <nav class="mobile-actions" aria-label="Quick contact" data-en-aria-label="Quick contact" data-es-aria-label="Contacto rápido">
+    <a href="contact.html#estimate-form" aria-label="Request a free estimate" data-en-aria-label="Request a free estimate" data-es-aria-label="Solicitar un estimado gratis"><svg class="action-icon" aria-hidden="true" focusable="false"><use href="assets/action-icons.svg#estimate"></use></svg><span data-en="Estimate" data-es="Estimado">Estimate</span></a>
+    <a href="tel:+18644502954" aria-label="Call Edgar at (864) 450-2954, the main EBC number" data-en-aria-label="Call Edgar at (864) 450-2954, the main EBC number" data-es-aria-label="Llama a Edgar al (864) 450-2954, número principal de EBC"><svg class="action-icon" aria-hidden="true" focusable="false"><use href="assets/action-icons.svg#phone"></use></svg><span>Edgar</span></a>
+    <a href="tel:+18648673397" aria-label="Call Noemí at (864) 867-3397 for help in English" data-en-aria-label="Call Noemí at (864) 867-3397 for help in English" data-es-aria-label="Llama a Noemí al (864) 867-3397 para atención en inglés"><svg class="action-icon" aria-hidden="true" focusable="false"><use href="assets/action-icons.svg#phone"></use></svg><span>Noemí <small class="contact-language" aria-hidden="true">EN</small></span></a>
+    <a href="sms:+18644502954" aria-label="Text Edgar" data-en-aria-label="Text Edgar" data-es-aria-label="Enviar mensaje a Edgar"><svg class="action-icon" aria-hidden="true" focusable="false"><use href="assets/action-icons.svg#message"></use></svg><span data-en="Text" data-es="Mensaje">Text</span></a>
+  </nav>
 
-  <script src="assets/app.js?v=20261104-regions" defer></script>
+  <script src="assets/app.js?v=20261202-menu" defer></script>
   <script src="assets/portfolio.js?v=20261103-copy" defer></script>
   <script src="assets/gallery-refresh.js" defer></script>
   <script src="assets/site-intro.js?v=20261013-services" defer></script>
