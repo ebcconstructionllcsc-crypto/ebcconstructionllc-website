@@ -75,7 +75,10 @@ function setMenu(open, restoreFocus = false) {
   }
   menuButton?.setAttribute('aria-expanded', String(open));
   menuButton?.setAttribute('aria-label', menuLabel(open));
-  if (menuButton) menuButton.textContent = open ? '×' : '☰';
+  if (menuButton) {
+    const labels = isSpanish() ? { menu: 'Menú', close: 'Cerrar' } : { menu: 'Menu', close: 'Close' };
+    menuButton.textContent = open ? labels.close : labels.menu;
+  }
   document.body.classList.toggle('menu-open', open);
   menuBackground.forEach(element => { element.inert = open && mobileMenu.matches; });
   if (open && mobileMenu.matches) {
