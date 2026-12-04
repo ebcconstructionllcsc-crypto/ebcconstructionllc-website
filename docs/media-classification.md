@@ -245,3 +245,7 @@ or the finished joint pattern.
 The public reel poster is stored as `assets/images/journal-20261126/concrete-pour.webp`:
 960 × 1707 WebP with only orientation, compression and metadata removal.
 The original reel is linked on Facebook. No local video was added.
+
+## December 3, 2026 · California Style journal videos
+
+The `california-porch` and `anderson-cali` stories use the existing EBC videos from the matching sections of `california-style.html`. The source videos and posters are in `assets/media/california-recent/`. The journal uses identical poster images in `assets/images/california-recent/`. December 3 is the date of journal publication. The footage does not establish either project's completion date.

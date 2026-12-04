@@ -5,10 +5,13 @@ const home = new JSDOM(readFileSync('index.html','utf8')).window.document;
 const reviews = new JSDOM(readFileSync('reviews.html','utf8')).window.document;
 assert.equal(home.querySelectorAll('#customer-feedback .customer-quote').length,3);
 assert.equal(home.querySelector('.hero').nextElementSibling.id,'customer-feedback');
-assert.equal(reviews.querySelectorAll('#customer-feedback .customer-quote').length,9);
+assert.equal(reviews.querySelectorAll('#customer-feedback .customer-quote').length,11);
 const sources=[...reviews.querySelectorAll('#customer-feedback .review-source-link')].map(a=>a.href);
-assert.equal(new Set(sources).size,9);
-assert(sources.every(url=>url.startsWith('https://maps.app.goo.gl/')));
+assert.equal(new Set(sources).size,11);
+for (const link of reviews.querySelectorAll('#customer-feedback .review-source-link')) {
+  const reviewId = link.closest('.customer-quote').dataset.reviewId;
+  assert(link.href.startsWith('https://maps.app.goo.gl/') || link.href === 'https://www.google.com/maps/reviews/data=!4m4!14m3!1m2!2m1!1s' + reviewId);
+}
 for (const name of ['review-andres-londono','review-emily-beshay','review-jessica-tollison']) {
   const card=reviews.getElementById(name);
   const full=card.querySelector('details blockquote');

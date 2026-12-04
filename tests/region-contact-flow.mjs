@@ -21,19 +21,18 @@ for(const f of counties){
  const field=c.document.querySelector('#project');assert.match(field.value,/Sidewalks & steps/);assert.match(field.value,/Project location:/);assert.ok(field.value.toLowerCase().includes(f.split('-')[0]));
  c.document.documentElement.lang='es';c.dispatchEvent(new c.Event('ebc:languagechange'));assert.match(field.value,/Ubicación del proyecto:/);
  field.value='My dimensions and address';c.document.documentElement.lang='en';c.dispatchEvent(new c.Event('ebc:languagechange'));assert.equal(field.value,'My dimensions and address');
- w.eval(analytics);d.addEventListener('click',e=>e.preventDefault());d.querySelector('a[href="tel:+18648673397"]').click();assert.equal(Array.from(w.dataLayer.at(-1))[1],'click_to_call');assert.ok(!JSON.stringify(w.dataLayer).includes('PRIVATE'));
+ w.eval(analytics);d.addEventListener('click',e=>e.preventDefault());d.querySelector('a[href="tel:+18644502954"]').click();assert.equal(Array.from(w.dataLayer.at(-1))[1],'click_to_call');assert.ok(!JSON.stringify(w.dataLayer).includes('PRIVATE'));
  contact.window.close();dom.window.close();
 }
 for(const f of fs.readdirSync('.').filter(x=>x.endsWith('.html'))){
  const dom=new JSDOM(fs.readFileSync(f,'utf8')),d=dom.window.document;
- for(const a of d.querySelectorAll('a[href="tel:+18644502954"]'))assert.equal(a.nextElementSibling?.getAttribute('href'),'tel:+18648673397',f+': adjacent team contact');
+ assert.ok([...d.querySelectorAll('a[href^="tel:"],a[href^="sms:"]')].every(a => /^(tel|sms):\+18644502954$/.test(a.getAttribute('href'))), f + ': single business phone');
  const bar = d.querySelector('nav.mobile-actions[data-es-aria-label]');
  const actions = [...bar.querySelectorAll('a')];
  assert.deepEqual(actions.map(link => link.getAttribute('href')), [
-   'contact.html#estimate-form', 'tel:+18644502954', 'tel:+18648673397', 'sms:+18644502954'
+   'contact.html#estimate-form', 'tel:+18644502954', 'sms:+18644502954'
  ], f + ': mobile contact destinations');
  assert.equal(actions[1].textContent.trim(), 'Edgar');
- assert.equal(actions[2].textContent.trim(), 'Noemí EN');
  for (const link of actions) {
    assert.ok(link.dataset.enAriaLabel && link.dataset.esAriaLabel, f + ': accessible action in both languages');
    assert.ok(link.querySelector('svg[aria-hidden="true"]'), f + ': decorative line icon');
@@ -43,4 +42,4 @@ for(const f of fs.readdirSync('.').filter(x=>x.endsWith('.html'))){
 for(const query of ['?area=PRIVATE','?area=__proto__','?area=constructor']){
  const dom=new JSDOM('<textarea id="project"></textarea>',{url:'https://ebcconstructionllc.com/contact.html'+query,runScripts:'outside-only'});dom.window.eval(fs.readFileSync('assets/project-context.js','utf8'));assert.equal(dom.window.document.querySelector('#project').value,'');dom.window.close();
 }
-console.log('Regional paths: 23 indexable counties, linked and deployable; service/location context, customer edits, private analytics and paired phone contacts passed.');
+console.log('Regional paths: 23 indexable counties, linked and deployable; service/location context, customer edits, private analytics and business phone contacts passed.');

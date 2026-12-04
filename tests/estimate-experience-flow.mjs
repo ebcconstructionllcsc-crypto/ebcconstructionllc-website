@@ -265,7 +265,7 @@ for (const emailNotified of [false, true]) {
   assert.equal(t.q('#name').value, 'Private Test Customer');
   if (emailNotified) assert.equal(t.photos.files[0], photo, 'failure preserves the selected photo');
   const fallbackPhones = [...t.q('#estimate-contact-fallback').querySelectorAll('a[href^="tel:"]')].map(link => link.getAttribute('href'));
-  assert.deepEqual(fallbackPhones, ['tel:+18644502954', 'tel:+18648673397']);
+  assert.deepEqual(fallbackPhones, ['tel:+18644502954']);
   t.q('[data-lang-btn="es"]').click();
   await tick();
   assert.equal(t.q('#direct-estimate-status').dataset.state, 'error');
