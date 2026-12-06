@@ -194,3 +194,16 @@ html.site-intro-active { overflow: auto; }
 }
 
 .service-choices .planning-card .btn { margin:8px 8px 0 0; }
+
+@media (max-width: 760px) {
+  body .mobile-actions {
+    width: min(350px, calc(100% - 28px));
+    background: #242b25;
+    border-color: #50574e;
+    border-radius: 14px;
+  }
+  body .mobile-actions a { color: #fffaf2; border-radius: 10px; font-weight: 600; }
+  body .mobile-actions a:first-child { background: #e4c995; color: #24271f; }
+  body .mobile-actions a:hover, body .mobile-actions a:active { background: #414a40; color: white; }
+  body .mobile-actions a:focus-visible { outline-color: #f7dca6; }
+}
