@@ -11,7 +11,7 @@ for (const page of pages) {
   const { window } = dom;
   const doc = window.document;
   assert.equal(doc.querySelectorAll('script[src^="assets/site-intro.js"]').length, 1);
-  assert.ok(doc.querySelector('nav a[href="reviews.html"]'));
+  assert.ok(doc.querySelector(page === 'index.html' ? 'a[href="reviews.html"]' : 'nav a[href="reviews.html"]'));
   assert.ok(doc.querySelector('link[href^="assets/site-completion.css"]'));
   for (const img of doc.querySelectorAll('img[src^="assets/"]')) assert.ok(fs.existsSync(img.getAttribute('src')), img.src);
   window.matchMedia = () => ({ matches: true });

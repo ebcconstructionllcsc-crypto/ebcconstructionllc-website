@@ -17,7 +17,7 @@ function syncSlides() {
   timer = setInterval(() => {
     current = (current + 1) % (slides.length + 1);
     slides.forEach((slide, index) => slide.classList.toggle('active', index + 1 === current));
-  }, 5500);
+  }, 3000);
 }
 toggle.addEventListener('click', () => { paused = !paused; syncSlides(); });
 motion.addEventListener('change', () => { paused = motion.matches; syncSlides(); });

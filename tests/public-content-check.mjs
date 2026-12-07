@@ -12,6 +12,8 @@ try {
       const file = path.join(directory, entry.name);
       if (entry.isDirectory()) inspect(file);
       else if (/\.(html|js|json|xml|txt|css|webmanifest)$/i.test(file)) {
+        // The font license contains the OFL warranty disclaimer.
+        if (path.relative(output, file) === 'assets/fonts/Raleway-OFL.txt') continue;
         const source = fs.readFileSync(file, 'utf8');
         assert.ok(!/warrant(?:y|ies)|garant[ií]a|priceRange|\$\s*[1-9]|\b\d+(?:\.\d+)?\s*(?:per square foot|por pie cuadrado)/i.test(source), path.relative(output,file));
       }
