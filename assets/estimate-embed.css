@@ -1,0 +1,11 @@
+.home-estimate { width: min(100%, 720px); margin: 0 auto; scroll-margin-top: 90px; }
+.home-estimate .section-head { text-align: center; }
+.home-estimate-frame { display:block; width:100%; border:0; height: 400px; visibility:hidden; background: transparent; }
+.home-estimate-frame.ready { visibility:visible; }
+.home-estimate .home-estimate-fallback { display: block; width: fit-content; margin: 12px auto; padding: 8px; font-size: .875rem; text-decoration: underline; }
+html.inline-estimate, .inline-estimate body { margin:0; padding:0; min-height:0; background:transparent; }
+.inline-estimate body > :not(main), .inline-estimate main > :not(.estimate-section), .inline-estimate .estimate-help { display:none !important; }
+.inline-estimate .estimate-page main, .inline-estimate .estimate-page .estimate-section { padding:0; margin:0; min-height:0; background:transparent; }
+.inline-estimate .estimate-layout { display:block; width:100%; margin:0; padding:0; }
+.inline-estimate .estimate-page .estimate-form { margin:0; box-shadow:none; }
+.inline-estimate .estimate-form-heading h2 { display:none; }

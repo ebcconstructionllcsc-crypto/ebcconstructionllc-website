@@ -1,0 +1,104 @@
+/* Keep quick links usable in their normal layout until the disclosure is ready. */
+:is(.home-page, .signature-page, .project-stories-page) .mobile-actions.contact-dock-ready {
+  position: fixed;
+  inset: auto max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) auto;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+:is(.home-page, .signature-page, .project-stories-page).menu-open .contact-dock-ready { visibility: hidden; }
+.contact-dock-ready .contact-dock-trigger,
+:is(.home-page, .signature-page, .project-stories-page) .contact-dock-ready .contact-dock-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #202020;
+  color: #fff;
+  border: 1px solid #ffffff38;
+  border-radius: 999px;
+  box-shadow: 0 5px 20px #0003;
+  cursor: pointer;
+  transition: transform .22s ease, background .22s ease;
+}
+.contact-dock-ready .contact-dock-trigger {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+}
+.contact-dock-ready .contact-dock-trigger .action-icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.contact-dock-trigger[aria-expanded="true"] .action-icon { opacity: 0; }
+.contact-dock-trigger[aria-expanded="true"] .contact-dock-cross { position: absolute; width: 20px; height: 20px; }
+.contact-dock-cross::before, .contact-dock-cross::after {
+  position: absolute;
+  content: '';
+  width: 100%;
+  height: 2px;
+  top: 9px;
+  left: 0;
+  border-radius: 2px;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.contact-dock-cross::after { transform: rotate(-45deg); }
+.contact-dock-trigger[aria-expanded="false"] .contact-dock-cross { display: none; }
+.contact-dock-ready .contact-dock-links {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  display: grid;
+  gap: 12px;
+  width: max-content;
+}
+.contact-dock-links[hidden] { display: none !important; }
+:is(.home-page, .signature-page, .project-stories-page) .contact-dock-ready .contact-dock-links a {
+  flex-direction: row;
+  justify-content: flex-start;
+  gap: 12px;
+  text-decoration: none;
+  min-height: 44px;
+  padding: 11px 18px;
+  font: 550 .875rem/1.3 var(--home-font, system-ui, sans-serif);
+}
+.contact-dock-ready :is(.contact-dock-trigger, a):focus-visible {
+  outline: 3px solid #e4bb73;
+  outline-offset: 3px;
+}
+@media (hover:hover) {
+  .contact-dock-ready .contact-dock-trigger:hover { transform: scale(1.1); }
+  :is(.home-page, .signature-page, .project-stories-page) .contact-dock-ready .contact-dock-links a:hover { transform: scale(1.04); background: #333; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .contact-dock-trigger[aria-expanded="false"] { animation: dock-pulse 2s ease-out 2; }
+  @keyframes dock-pulse {
+    0% { box-shadow: 0 5px 20px #0003, 0 0 0 0 #24242444; }
+    75%, 100% { box-shadow: 0 5px 20px #0003, 0 0 0 10px #24242400; }
+  }
+  .contact-dock-ready .contact-dock-links:not([hidden]) a { animation: dock-appear .27s ease-out backwards; }
+  .contact-dock-ready .contact-dock-links a:nth-child(2) { animation-delay: .04s; }
+  .contact-dock-ready .contact-dock-links a:nth-child(3) { animation-delay: .08s; }
+  @keyframes dock-appear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-dock-ready .contact-dock-trigger, :is(.home-page, .signature-page, .project-stories-page) .contact-dock-ready .contact-dock-links a { transition: none; }
+}
