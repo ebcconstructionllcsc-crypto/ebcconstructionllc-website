@@ -207,3 +207,46 @@ html.site-intro-active { overflow: auto; }
   body .mobile-actions a:hover, body .mobile-actions a:active { background: #414a40; color: white; }
   body .mobile-actions a:focus-visible { outline-color: #f7dca6; }
 }
+
+@font-face {
+  font-family: "EBC Raleway";
+  src: url("fonts/raleway-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+body:not(.home-page) {
+  --public-type: "EBC Raleway", "Helvetica Neue", Arial, sans-serif;
+  background-color: #fff;
+  font-family: var(--public-type);
+  font-variant-numeric: lining-nums;
+}
+body:not(.home-page) :is(h1,h2,h3,.display,.btn,button,.eyebrow,.kicker,.mobile-actions a) { font-family: var(--public-type); }
+body:not(.home-page) :is(h1,h2,.display) { letter-spacing: -.035em; }
+body:not(.home-page) .topbar,
+body:not(.home-page) .topbar.scrolled {
+  color: #212121; background: #fff; border-bottom: 1px solid #e6e5e1;
+  box-shadow: 0 1px 5px #1515150a;
+}
+body:not(.home-page) .topbar :is(.menu-btn,.navlinks > a,.lang-switch button) { color: #242424; font-family: var(--public-type); }
+body:not(.home-page) .topbar .navlinks > .nav-cta { background: #202020; color: #fff; border-radius: 2rem; }
+body:not(.home-page) .topbar :focus-visible { outline-color: #8a6530; }
+body:not(.home-page) .page-hero.about-hero {
+  background: #faf9f6; color: #171813;
+}
+body:not(.home-page) .about-hero::before, body:not(.home-page) .about-hero::after { content: none; }
+body:not(.home-page) .about-hero :is(h1,.hero-copy) { color: #20221d; text-shadow: none; }
+body:not(.home-page) .about-hero .eyebrow { color: #725735; letter-spacing: .12em; }
+body:not(.home-page) .btn { border-radius: 2rem; }
+@media(max-width:980px) {
+  body:not(.home-page) .topbar .navlinks.open { background: #fff; color: #202020; }
+  body:not(.home-page) .topbar .menu-btn { color:#212121; background:transparent; border:0; }
+  body:not(.home-page) .topbar .menu-btn::after { width: 23px; }
+}
+@media(max-width:760px) {
+  body:not(.home-page) .mobile-actions {
+    background: #fff; border: 1px solid #dedbd4; border-radius: 2rem;
+    box-shadow: 0 3px 18px #0002;
+  }
+  body:not(.home-page) .mobile-actions a { background: transparent; color: #25251f; border-radius: 2rem; }
+  body:not(.home-page) .mobile-actions a:first-child { color: #fff; background: #262720; }
+}
