@@ -250,3 +250,77 @@ body:not(.home-page) .btn { border-radius: 2rem; }
   body:not(.home-page) .mobile-actions a { background: transparent; color: #25251f; border-radius: 2rem; }
   body:not(.home-page) .mobile-actions a:first-child { color: #fff; background: #262720; }
 }
+
+/* Public actions share the same typography and adapt to their section's surface. */
+body :is(#main, main) {
+  --button-fill: #20211f;
+  --button-label: white;
+  --button-line: #aaa9a5;
+  --button-wash: #f1f1ee;
+}
+body:not(.home-page) main .dark,
+body main :is(.hero, .page-hero, .cta-panel, .portfolio-hero) {
+  --button-fill: #fafaf8;
+  --button-label: #20211f;
+  --button-line: #ffffff75;
+  --button-wash: #ffffff16;
+}
+body :is(#main, main) .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 46px;
+  max-width: 100%;
+  padding: .72rem 1.35rem;
+  border: 1px solid var(--button-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--button-fill);
+  box-shadow: none;
+  text-align: center;
+  text-transform: none;
+  font: 600 .92rem/1.35 "EBC Raleway", Arial, sans-serif;
+  letter-spacing: 0;
+  transition: background-color .18s, border-color .18s, transform .18s;
+}
+body :is(#main, main) .btn.primary {
+  background: var(--button-fill);
+  border-color: var(--button-fill);
+  color: var(--button-label);
+}
+body :is(#main, main) .btn[hidden] { display: none; }
+body :is(#main, main) .btn:disabled { opacity: .48; cursor: default; }
+body :is(#main, main) .btn:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+body :is(#main, main) .btn.primary:focus-visible { outline-color: var(--button-fill); }
+@media (hover: hover) {
+  body :is(#main, main) .btn:hover:not(:disabled) { background: var(--button-wash); border-color: var(--button-fill); transform: translateY(-1px); }
+  body :is(#main, main) .btn.primary:hover:not(:disabled) { background: var(--button-fill); filter: brightness(.94); }
+}
+body :is(#main, main) .btn:active:not(:disabled) { transform: scale(.98); }
+
+/* Keep the estimate prominent while making the gallery link feel like navigation. */
+body.home-page #main .hero .actions { flex-flow: row wrap; align-items: center; gap: .25rem 1.1rem; }
+body.home-page #main .hero .actions .btn { width: auto; flex: 0 1 auto; }
+body.home-page #main .hero .actions .btn.light {
+  padding-inline: .1rem; background: transparent; border: 0; border-radius: 0;
+  text-decoration: underline; text-decoration-color: #ffffff55; text-underline-offset: .35em;
+}
+body.home-page #main .hero .actions .btn.light::after { content: "↓"; font-size: 1.05rem; }
+body.home-page #main .hero .hero-copy { margin-bottom: 1.35rem; }
+body.home-page #main .hero-walkthroughs { margin-top: 1rem; padding-top: .35rem; border-top: 1px solid #ffffff2a; }
+body.home-page #main .hero-walkthroughs button { color: #e6dfd2; text-decoration: none; font-weight: 500; }
+body.home-page #main .hero-walkthroughs button:hover { text-decoration: underline; }
+body.home-page #services :is(.growth-service-links,.secondary-services) .btn { border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid #d8d8d4; justify-content: space-between; }
+body :is(#main, main) :is(.project-catalog-filters,.portfolio-filter) button {
+  min-height: 44px; padding-inline: 1rem; border: 1px solid #dadbd6;
+  border-radius: 999px; background: #fff; color: #383935;
+  font: 500 .875rem/1.3 "EBC Raleway", Arial, sans-serif;
+}
+body :is(#main, main) :is(.project-catalog-filters,.portfolio-filter) button:is(.active,[aria-pressed=true]) {
+  color: white; background: #212220; border-color: #212220;
+}
+@media (prefers-reduced-motion: reduce) {
+  body :is(#main, main) .btn { transition: none; }
+  body :is(#main, main) .btn:is(:hover,:active):not(:disabled) { transform: none; }
+}
