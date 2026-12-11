@@ -10,3 +10,55 @@ exclude:
   - package.json
   - package-lock.json
   - .pages-site
+  # The public snapshots provide these routes. The original templates still feed the build.
+  - abbeville-county-sc.html
+  - about.html
+  - anderson-cali.html
+  - anderson-county-sc.html
+  - banks-county-ga.html
+  - builders-contractors.html
+  - buncombe-county-nc.html
+  - california-style.html
+  - cherokee-county-sc.html
+  - cleveland-county-nc.html
+  - concrete-driveways.html
+  - concrete-patios.html
+  - concrete-slabs.html
+  - concrete-walkways.html
+  - concrete.html
+  - contact.html
+  - franklin-county-ga.html
+  - greenville-county-sc.html
+  - greenwood-county-sc.html
+  - habersham-county-ga.html
+  - hart-county-ga.html
+  - henderson-county-nc.html
+  - index.html
+  - jackson-county-nc.html
+  - landscaping-pavers.html
+  - laurens-county-sc.html
+  - news.html
+  - oconee-county-sc.html
+  - pickens-county-sc.html
+  - polk-county-nc.html
+  - project-backyard-sod.html
+  - project-concrete-walkway.html
+  - project-curved-block-wall.html
+  - project-curved-driveway.html
+  - project-field-welding.html
+  - project-patio-extension.html
+  - project-stories.html
+  - projects.html
+  - rabun-county-ga.html
+  - retaining-walls.html
+  - reviews.html
+  - rutherford-county-nc.html
+  - service-areas.html
+  - services.html
+  - signature.html
+  - spartanburg-county-sc.html
+  - stephens-county-ga.html
+  - transylvania-county-nc.html
+  - union-county-sc.html
+  - welding.html
+  - sitemap.xml
