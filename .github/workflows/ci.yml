@@ -49,7 +49,7 @@ jobs:
           artifact = Path('.pages-site')
           branch = Path('_site')
           for file in artifact.rglob('*'):
-              if file.is_file() and file.name != '.nojekyll':
+              if file.is_file() and file.name not in {'.nojekyll', '.gitkeep'}:
                   target = branch / file.relative_to(artifact)
                   if not target.is_file() or not filecmp.cmp(file, target, shallow=False):
                       raise SystemExit(f'Pages builds differ for {file.relative_to(artifact)}')
