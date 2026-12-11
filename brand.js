@@ -785,6 +785,10 @@ window.EBCSections = (() => {
       if(services.some(item=>item[0]===selection))form.elements.service.value=selection;
       if(Object.hasOwn(catalog,area)&&['county','city','state'].includes(catalog[area].kind))
         form.elements.location.value=catalog[area].title[Number(es)].replace(/^(Your project in |Tu proyecto en (el condado de )?)/i,'').replace(/\.$/,'');
+      const locationName = (query.get('location') || '').trim().slice(0, 180);
+      const region = query.get('region');
+      if (locationName) form.elements.location.value = region && Object.hasOwn(window.EBCAreaStates || {}, region)
+        ? (locationName + ', ' + region).slice(0, 180) : locationName;
       const chosen=(Object.hasOwn(catalog,interest)&&catalog[interest])||(Object.hasOwn(catalog,'project-'+project)&&catalog['project-'+project]);
       if(chosen)form.elements.description.value=chosen.title[Number(es)].replace(/\.$/,'');
     }

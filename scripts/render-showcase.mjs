@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 const origin = 'https://ebcconstructionllc.com';
 const source = path.resolve(import.meta.dirname, '..');
 const styles = ['brand.css','content-pages.css','cinema.css','film-dividers.css'];
-const shared = ['site-pages-data.js','film-library.js','layout.js','brand.js','cinema.js','content-pages.js'];
+const shared = ['site-pages-data.js','regional-areas.js','film-library.js','layout.js','brand.js','cinema.js','area-directory.js','content-pages.js'];
 const client = [...shared,'navigation.js','analytics.js'];
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -33,7 +33,6 @@ export function renderShowcase(output) {
   const organization=oldHome.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/)?.[0]||'';
   const verification=oldHome.match(/<meta name="google-site-verification"[^>]+>/)?.[0]||'';
   const stylesheet=styles.map(file=>'<link rel="stylesheet" href="'+versioned[file]+'">').join('');
-  const javascript=client.map(file=>'<script defer src="'+versioned[file]+'"></script>').join('');
   function pageHtml(slug, page) {
     const home=slug==='index', canonical=home?origin+'/':origin+'/'+slug+'.html';
     const heading=home?'California Style Concrete':page.title[0].replace(/[.\s]+$/,'');
@@ -42,7 +41,13 @@ export function renderShowcase(output) {
     const poster=home||slug==='california-style'?ctx.EBCFilmLibrary.background.poster:page.cover;
     const socialImage=escape(new URL(poster || './photos/hero-patio.webp',origin).href);
     const nav=ctx.EBCLayout.links(false,slug);
-    const body=home?ctx.EBCLayout.home(false):ctx.EBCPages.render(slug,false);
+    const includeDirectory = slug === 'service-areas' || page.kind === 'state';
+    const javascript = client.filter(file => file !== 'area-directory.js' || includeDirectory)
+      .map(file => '<script defer src="' + versioned[file] + '"></script>').join('');
+    const locationData = page.kind === 'state'
+      ? JSON.parse(fs.readFileSync(path.join(source, 'assets', 'locations', page.state.toLowerCase() + '.json'), 'utf8'))
+      : null;
+    const body=home?ctx.EBCLayout.home(false):ctx.EBCPages.render(slug,false,locationData);
     return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${title}</title><meta name="description" content="${escape(intro)}"><link rel="canonical" href="${canonical}">

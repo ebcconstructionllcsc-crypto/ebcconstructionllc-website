@@ -4004,8 +4004,8 @@ window.EBCPageCatalog = {
         "Áreas de servicio"
       ],
       "intro": [
-        "Choose your state, then your county. EBC is based in Greer and confirms travel, access and availability before arranging a visit.",
-        "Elige tu estado y después tu condado. EBC tiene su base en Greer y confirma traslado, acceso y disponibilidad antes de coordinar la visita."
+        "Find your city or county. EBC works from Greer in Upstate South Carolina, western North Carolina and northeast Georgia. For other locations, ask Edgar about travel and availability.",
+        "Busca tu ciudad o condado. EBC trabaja desde Greer en el norte de Carolina del Sur, el oeste de Carolina del Norte y el noreste de Georgia. Para otras ubicaciones, consulta con Edgar el traslado y la disponibilidad."
       ],
       "cover": "./assets/images/journal-20261101/driveway-3.webp",
       "sections": [],
