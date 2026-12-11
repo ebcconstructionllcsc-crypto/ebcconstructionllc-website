@@ -13,8 +13,12 @@ export async function verifyLocationDirectory(out, origin) {
     const w = hub.window;
     load(w, directoryScripts);
     const states = Object.values(w.EBCAreaStates);
-    assert.equal(states.length, 3);
+    assert.equal(states.length, 50);
     assert.equal(w.document.querySelectorAll('[data-state-code]').length, states.length);
+    assert.equal(w.document.querySelectorAll('.area-other-states [data-state-code]').length, 47);
+    assert.ok(read('texas.html').includes('<meta name="robots" content="noindex,follow">'));
+    assert.ok(!read('sitemap.xml').includes('/texas.html'));
+    assert.ok(read('sitemap.xml').includes('/south-carolina.html'));
     let counties = 0;
     let places = 0;
     for (const state of states) {
@@ -28,13 +32,15 @@ export async function verifyLocationDirectory(out, origin) {
       counties += state.counties;
       places += state.places;
     }
-    assert.deepEqual([counties, places], [305, 1936]);
+    assert.deepEqual([counties, places], [3143, 32070]);
     w.EBCAreaDirectory.mount(w.document, false);
     const search = w.document.querySelector('[data-state-search]');
     if (search) {
-      search.value = 'SC';
+      search.value = 'TX';
       search.dispatchEvent(new w.Event('input'));
-      assert.equal(w.document.querySelectorAll('[data-state-code]:not([hidden])').length, 1);
+      const visible = w.document.querySelectorAll('.area-other-states [data-state-code]:not([hidden])');
+      assert.equal(visible.length, 1);
+      assert.equal(visible[0].dataset.stateCode, 'TX');
     }
     assert.equal(w.document.querySelector('[data-state-code="SC"] a').getAttribute('href'), './south-carolina.html#area-finder');
     assert.ok(w.EBCPageCatalog.pages['fountain-inn-sc'].related.includes('laurens-county-sc'));
