@@ -1,0 +1,74 @@
+.cinema-strip {
+  width: 100%;
+  max-width: none;
+  height: 160px;
+  margin: 0;
+  background: #dad9d4;
+}
+
+.cinema-strip .cinema-backdrop video {
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(.3);
+}
+
+.cinema-strip::before,
+.cinema-strip::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: auto 0;
+  height: 32px;
+  pointer-events: none;
+}
+
+.cinema-strip::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--ebc-film-edge, #fff), transparent);
+}
+
+.cinema-strip::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--ebc-film-edge, #fff), transparent);
+}
+
+.cinema-strip .cinema-back-controls {
+  inset: auto 14px 14px auto;
+}
+
+.cinema-strip .cinema-back-controls button {
+  width: 44px;
+  height: 44px;
+  padding: 8px;
+  border: 1px solid #ffffff90;
+  border-radius: 50%;
+  color: white;
+  background: #1a1a1ab3;
+  cursor: pointer;
+}
+
+.cinema-strip .cinema-back-controls button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+
+.cinema-strip figcaption,
+.cinema-strip .cinema-back-controls button span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 640px) {
+  .cinema-strip { height: 500px; }
+  .cinema-strip .cinema-back-controls { right: 24px; bottom: 24px; }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cinema-strip:not(:hover):not(:focus-within) .cinema-back-controls { opacity: 0; }
+}
