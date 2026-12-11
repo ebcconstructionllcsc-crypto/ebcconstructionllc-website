@@ -32,3 +32,25 @@ jobs:
 
       - name: Run full verification
         run: npm test
+
+      - name: Build the branch-based Pages site
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: .
+          destination: ./_site
+
+      - name: Compare the published files from both builds
+        run: |
+          node scripts/prepare-pages.mjs
+          python3 - <<'PY'
+          import filecmp
+          from pathlib import Path
+
+          artifact = Path('.pages-site')
+          branch = Path('_site')
+          for file in artifact.rglob('*'):
+              if file.is_file() and file.name != '.nojekyll':
+                  target = branch / file.relative_to(artifact)
+                  if not target.is_file() or not filecmp.cmp(file, target, shallow=False):
+                      raise SystemExit(f'Pages builds differ for {file.relative_to(artifact)}')
+          PY

@@ -4,11 +4,13 @@ import os from 'node:os';
 import path from 'node:path';
 import {JSDOM} from 'jsdom';
 import {preparePages} from '../scripts/prepare-pages.mjs';
+import {syncBranchPages} from '../scripts/branch-pages.mjs';
 
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ebc-showcase-'));
 const origin='https://ebcconstructionllc.com';
 try {
   const out=preparePages(path.join(dir,'site'));
+  syncBranchPages(out, {check: true});
   const read=file=>fs.readFileSync(path.join(out,file),'utf8');
   const entries=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]));
   const names=new Set(entries.map(url=>url.pathname.slice(1)||'index.html'));

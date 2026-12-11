@@ -4,7 +4,7 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 
 const origin = 'https://ebcconstructionllc.com';
-const source = path.resolve(import.meta.dirname, '../showcase');
+const source = path.resolve(import.meta.dirname, '..');
 const styles = ['brand.css','content-pages.css','cinema.css','film-dividers.css'];
 const shared = ['site-pages-data.js','film-library.js','layout.js','brand.js','cinema.js','content-pages.js'];
 const client = [...shared,'navigation.js','analytics.js'];
@@ -26,7 +26,8 @@ export function renderShowcase(output) {
   const detailed = fs.readFileSync(path.join(output,'contact.html'),'utf8')
     .replace('</head>','<meta name="robots" content="noindex,follow"></head>')
     .replace('<a href="news.html" data-en="Updates"', '<a href="films.html" data-en="Videos" data-es="Videos">Videos</a><a href="service-areas.html" data-en="Service areas" data-es="Cobertura">Service areas</a><a href="news.html" data-en="Updates"')
-    .replace(/<a[^>]+href="https:\/\/www\.instagram\.com\/[^"]+"[^>]*>[\s\S]*?<\/a>/gi,'');
+    .replace(/<a[^>]+href="https:\/\/www\.instagram\.com\/[^"]+"[^>]*>[\s\S]*?<\/a>/gi,'')
+    .replace(/[ \t]+$/gm, '');
   fs.writeFileSync(path.join(output,'estimate-request.html'),detailed);
   const oldHome=fs.readFileSync(path.join(output,'index.html'),'utf8');
   const organization=oldHome.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/)?.[0]||'';
