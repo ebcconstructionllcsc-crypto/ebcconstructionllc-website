@@ -33,19 +33,14 @@
     const sorted = Object.values(states);
     const name = state => es ? state.es : state.en;
     sorted.sort((a, b) => name(a).localeCompare(name(b), es ? 'es' : 'en'));
-    const usual = sorted.filter(state => !catalog[state.slug].directoryOnly);
-    const other = sorted.filter(state => catalog[state.slug].directoryOnly);
-    const links = list => list.map(state => '<li data-state-code="' + state.code + '" data-state-name="' + escape(normalize([state.code, state.en, state.es].join(' '))) +
+    const links = sorted.map(state => '<li data-state-code="' + state.code + '" data-state-name="' + escape(normalize([state.code, state.en, state.es].join(' '))) +
       '"><a href="./' + state.slug + '.html#area-finder"><strong>' + escape(name(state)) + '</strong><small>' + state.counties +
       t(' counties or equivalents · ', ' condados o equivalentes · ') + state.places + t(' communities', ' localidades') + '</small></a></li>').join('');
-    const nationwide = '<details class="area-other-states"><summary>' + t('Find a location in another U.S. state','Buscar una ubicación en otro estado de EE. UU.') +
-      '</summary><p>' + t('Outside our regular service area, send the project location so Edgar can confirm whether EBC can help.', 'Fuera de nuestra zona habitual, envía la ubicación de tu obra para que Edgar confirme si EBC puede atenderla.') +
-      '</p><label class="area-search">' + t('Find a state', 'Buscar estado') + '<input type="search" autocomplete="off" placeholder="' +
-      t('State name or abbreviation','Nombre o abreviatura del estado') + '" data-state-search></label><ul class="area-states">' + links(other) +
-      '</ul><p data-state-empty hidden>' + t('No states match your search.', 'Ningún estado coincide con tu búsqueda.') + '</p></details>';
+    const search = sorted.length > 3 ? '<label class="area-search">' + t('Find a state', 'Buscar estado') +
+      '<input type="search" autocomplete="off" placeholder="' + t('State name or abbreviation', 'Nombre o abreviatura del estado') + '" data-state-search></label>' : '';
     return '<section class="cp-section area-directory" id="area-finder" data-state-index><div class="cp-width"><h2>' + t('Find a city or county', 'Busca una ciudad o un condado') +
       '</h2><p>' + t('Choose the state where the work would take place.', 'Elige el estado donde se haría la obra.') +
-      '</p><ul class="area-states">' + links(usual) + '</ul>' + nationwide + '</div></section>';
+      '</p>' + search + '<ul class="area-states">' + links + '</ul><p data-state-empty hidden>' + t('No states match your search.', 'Ningún estado coincide con tu búsqueda.') + '</p></div></section>';
   }
 
   function fallback(code, data, es) {
@@ -76,7 +71,7 @@
   function mountIndex(section) {
     const input = section.querySelector('[data-state-search]');
     if (!input) return;
-    const items = Array.from(section.querySelectorAll('.area-other-states [data-state-name]'));
+    const items = Array.from(section.querySelectorAll('[data-state-name]'));
     input.oninput = () => {
       const query = normalize(input.value.trim());
       const code = query.toUpperCase();
