@@ -93,3 +93,22 @@ html:has(.cp-viewer[open]){overflow:hidden}
 .cp-project-nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;background:#f7f7f7;padding:1.5rem 1rem}
 .cp-project-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #ccc;border-radius:999px;padding:.65rem 1.2rem;color:#171717;text-decoration:none;font-weight:600;font-size:.9rem}
 .cp-project-nav a:hover{background:#151515;color:white;border-color:#151515}
+
+.area-directory h2 {font-size:clamp(1.85rem,4vw,3.25rem);line-height:1.1;letter-spacing:-.035em;margin:0 0 .65rem;}
+.area-directory p {max-width:66ch;line-height:1.6;}
+.area-directory label {display:grid;gap:.45rem;font-weight:650;}
+.area-directory input,.area-directory select {width:100%;min-height:3rem;max-width:100%;box-sizing:border-box;font:inherit;font-size:1rem;color:#19201e;background:white;border:1px solid #757b75;border-radius:.45rem;padding:.65rem .85rem;}
+.area-directory input:focus-visible,.area-directory select:focus-visible,.area-directory a:focus-visible,.area-directory button:focus-visible {outline:3px solid #836a31;outline-offset:3px;}
+.area-filters {display:grid;gap:.8rem;grid-template-columns:minmax(0,2fr) minmax(0,1fr);max-width:52rem;}
+.area-search {max-width:34rem;}
+.area-states,.area-results {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:0 1.5rem;padding:0;margin:1.25rem 0;list-style:none;}
+.area-directory li a {min-height:2.9rem;padding:.65rem .15rem;display:flex;justify-content:space-between;align-items:center;gap:.65rem;border-bottom:1px solid #d4d7d2;text-decoration:none;color:inherit;}
+.area-directory li a:hover {color:#70551c;border-color:#947b44;}
+.area-results li a,.area-states li a {align-items:flex-start;flex-direction:column;gap:.15rem;}
+.area-results small,.area-states small,.area-source,.area-status {color:#4f5650;}
+.area-states small,.area-source,.area-status {font-size:.9rem;}
+.area-more,.area-fallback button {background:#202720;color:white;border:0;border-radius:2rem;padding:.75rem 1.25rem;font:inherit;cursor:pointer;}
+.area-source {margin-top:1.5rem;}
+.area-source a,.area-status a {color:inherit;text-decoration:underline;}
+.area-directory [hidden] {display:none!important;}
+@media(max-width:600px){.area-filters{grid-template-columns:1fr;}.area-states{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.1rem;}.area-states a{font-size:.94rem;}}

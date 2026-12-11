@@ -4,6 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import {JSDOM} from 'jsdom';
 import {preparePages} from '../scripts/prepare-pages.mjs';
+import {verifyLocationDirectory} from './location-directory.mjs';
 import {syncBranchPages} from '../scripts/branch-pages.mjs';
 
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'ebc-showcase-'));
@@ -11,6 +12,7 @@ const origin='https://ebcconstructionllc.com';
 try {
   const out=preparePages(path.join(dir,'site'));
   syncBranchPages(out, {check: true});
+  await verifyLocationDirectory(out, origin);
   const read=file=>fs.readFileSync(path.join(out,file),'utf8');
   const entries=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]));
   const names=new Set(entries.map(url=>url.pathname.slice(1)||'index.html'));
@@ -27,7 +29,7 @@ try {
       assert.ok(fs.existsSync(path.join(out,decodeURIComponent(asset.pathname).slice(1)||'index.html')),name+' '+value);
     }
   }
-  assert.equal([...names].filter(name=>name.includes('-county-')).length,23);
+  assert.equal([...names].filter(name=>name.includes('-county-')).length,35);
   assert.ok(names.has('driveway-extensions.html')&&names.has('concrete-steps.html')&&names.has('sod-installation.html'));
   assert.ok(read('index.html').includes('https://www.facebook.com/EdgarAguilarEBC/'));
   assert.ok(read('california-style.html').includes('story-large-diamond-driveway.html'));

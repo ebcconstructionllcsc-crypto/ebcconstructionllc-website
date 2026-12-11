@@ -5,7 +5,10 @@
  const project=params.get('project'), interest=params.get('interest');
  const selected=(Object.hasOwn(projects,project)&&projects[project]) || (Object.hasOwn(services,interest)&&services[interest]);
  const areas={"cleveland-county-nc":"Cleveland County, North Carolina","greenville-county-sc": "Greenville County, South Carolina", "spartanburg-county-sc": "Spartanburg County, South Carolina", "pickens-county-sc": "Pickens County, South Carolina", "anderson-county-sc": "Anderson County, South Carolina", "laurens-county-sc": "Laurens County, South Carolina", "oconee-county-sc": "Oconee County, South Carolina", "cherokee-county-sc": "Cherokee County, South Carolina", "union-county-sc": "Union County, South Carolina", "greenwood-county-sc": "Greenwood County, South Carolina", "abbeville-county-sc": "Abbeville County, South Carolina", "henderson-county-nc": "Henderson County, North Carolina", "polk-county-nc": "Polk County, North Carolina", "transylvania-county-nc": "Transylvania County, North Carolina", "rutherford-county-nc": "Rutherford County, North Carolina", "jackson-county-nc": "Jackson County, North Carolina", "buncombe-county-nc": "Buncombe County, North Carolina", "hart-county-ga": "Hart County, Georgia", "franklin-county-ga": "Franklin County, Georgia", "stephens-county-ga": "Stephens County, Georgia", "habersham-county-ga": "Habersham County, Georgia", "banks-county-ga": "Banks County, Georgia", "rabun-county-ga": "Rabun County, Georgia"};
- const area=Object.hasOwn(areas,params.get('area'))?areas[params.get('area')]:null;
+ const locationName=(params.get('location') || '').trim().slice(0,180);
+ const region=params.get('region') || '';
+ const supplied=locationName && (locationName+(/^[A-Z]{2}$/.test(region)?', '+region:'')).slice(0,180);
+ const area=supplied || (Object.hasOwn(areas,params.get('area'))?areas[params.get('area')]:null);
  const field=document.querySelector('#project');
  if((!selected&&!area)||!field)return;
  let last='';

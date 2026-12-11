@@ -36,7 +36,10 @@ window.EBCLayout = (() => {
   }
   function estimateHref(page) {
     const base='./contact.html';
-    if (page.kind==='county'||page.kind==='city'||page.kind==='state') return base+'?area='+page.slug+'#estimate-form';
+    if (['county','city','state'].includes(page.kind)) {
+      const location = page.kind === 'county' ? page.county + ' County, ' + page.state : page.title[0];
+      return base+'?area='+encodeURIComponent(page.slug)+'&amp;location='+encodeURIComponent(location)+'#estimate-form';
+    }
     if (page.kind==='service') {
       const groups={welding:'welding',landscaping:'landscaping','sod-installation':'landscaping',
         'landscaping-pavers':'pavers',pavers:'pavers','porches-decks':'porch','grading-excavation':'grading','remodeling-light':'remodeling'};

@@ -13,7 +13,6 @@
     story: ['From the job site', 'Desde la obra'],
     info: ['EBC Construction', 'EBC Construction']
   };
-  const states = { SC:'south-carolina', NC:'north-carolina', GA:'georgia' };
   const stageNames = {
     before:['Before','Antes'],
     progress:['During construction','Durante la obra'],
@@ -43,7 +42,7 @@
 
   function breadcrumbs(page, es) {
     let ancestors = [];
-    if(page.kind === 'county' || page.kind === 'city') ancestors = ['service-areas', states[page.state]];
+    if(page.kind === 'county' || page.kind === 'city') ancestors = ['service-areas', window.EBCAreaStates?.[page.state]?.slug];
     else if(page.kind === 'state') ancestors = ['service-areas'];
     else if(page.kind === 'story') ancestors = ['news'];
     else if(page.kind === 'album') ancestors = ['project-stories'];
@@ -56,17 +55,17 @@
   }
 
   function catalogLinks(page, es) {
+    if (page.slug === 'service-areas') return '';
     const selected = [...new Set(page.related || [])].map(slug=>catalog()[slug]).filter(item=>item && item.slug!==page.slug);
     if(!selected.length) return '';
     const heading = (en,sp)=>text(en,sp,es);
     const directories = {
       'services': heading('Explore our services','Explora nuestros servicios'),
-      'service-areas': heading('Choose your state','Elige tu estado'),
       'projects': heading('Explore the projects','Explora las obras'),
       'project-stories': heading('Project galleries','Galerías de obras'),
       'news': heading('From the job site','Desde la obra')
     };
-    let title = directories[page.slug] || (page.kind==='state' ? (selected.some(item=>item.kind==='city') ? heading('Counties and cities','Condados y ciudades') : heading('Counties we serve','Condados que atendemos')) : heading('Explore more','Sigue explorando'));
+    let title = directories[page.slug] || (page.kind==='state' ? (selected.some(item=>item.kind==='city') ? heading('Counties and cities','Condados y ciudades') : heading('Regional project pages','Páginas de la región')) : heading('Explore more','Sigue explorando'));
     const groups = new Map();
     for(const item of selected) {
       const key = item.kind;
@@ -162,7 +161,7 @@
     return '<section class="cp-section cp-originals"><div class="cp-width"><header class="cp-heading"><h2>'+text('Original Facebook videos','Videos originales en Facebook',es)+'</h2></header><div class="cp-rowlinks">'+list+'</div></div></section>';
   }
 
-  function render(slug, es) {
+  function render(slug, es, locationData) {
     const page=catalog()[slug];
     if(!page) return '<section class="cp-section cp-missing"><h1>'+text('Page unavailable','Página no disponible',es)+'</h1><a href="'+homeLink('home')+'">'+text('Return home','Volver al inicio',es)+'</a></section>';
     const heading=titleCaseFree(pageTitle(page,es));
@@ -173,25 +172,31 @@
     const contact=slug==='contact';
     const target=contact?'#estimate-form':window.EBCLayout.estimateHref(page);
     const films=contact?'':filmSection(page,es);
-    const action='<a class="cp-button-primary" href="'+target+'">'+text('Get a free estimate','Pide un estimado gratis',es)+'</a>';
-    const second = isHub&&page.related?.length ? '<a class="cp-button-outline" href="#cp-directory">'+text('Explore','Explorar',es)+'</a>' :
+    const geographic = slug === 'service-areas' || page.kind === 'state';
+    const actionLabel = geographic ? text('Find your location','Busca tu ubicación',es) :
+      page.availabilityByRequest ? text('Check availability','Consultar disponibilidad',es) : text('Get a free estimate','Pide un estimado gratis',es);
+    const action='<a class="cp-button-primary" href="'+(geographic ? '#area-finder' : target)+'">'+actionLabel+'</a>';
+    const second = geographic ? '<a class="cp-button-outline" href="'+target+'">'+text('Ask about a project','Consultar una obra',es)+'</a>' :
+      isHub&&page.related?.length ? '<a class="cp-button-outline" href="#cp-directory">'+text('Explore','Explorar',es)+'</a>' :
       films ? '<a class="cp-button-outline" href="#cp-video-section">'+text('Watch the work','Ver los videos',es)+'</a>' : page.photos?.length ? '<a class="cp-button-outline" href="#cp-gallery">'+text('View photos','Ver fotos',es)+'</a>' : '';
     const related=catalogLinks(page,es);
     const hero='<header class="cp-hero'+(specificFilm?' cp-hero-with-film':'')+'">'+media+(specificFilm||'')+'<div class="cp-hero-shade"></div><div class="cp-hero-content"><div class="cp-width">'+breadcrumbs(page,es)+'<h1>'+escape(heading)+'</h1>'+
       (intro?'<p>'+escape(intro)+'</p>':'')+'<div class="cp-actions">'+action+second+'</div></div></div></header>';
     let specialized='';
-    if(contact) specialized=window.EBCContact?.html(es)||'';
+    if(slug==='service-areas') specialized=window.EBCAreaDirectory?.hub(es)||'';
+    else if(page.kind==='state') specialized=window.EBCAreaDirectory?.stateFinder(page,es,locationData)||'';
+    else if(contact) specialized=window.EBCContact?.html(es)||'';
     else if(slug==='reviews') specialized=window.EBCSections?.testimonials(es)||'';
     else if(slug==='about') specialized=window.EBCSections?.team(es)||'';
     const projectNav = slug==='projects' ? '<nav class="cp-project-nav" aria-label="'+text('Project navigation','Navegación de proyectos',es)+'"><a href="'+homeLink('compare')+'">'+text('Compare before and after','Comparar antes y después',es)+'</a><a href="'+homeLink('featured-projects')+'">'+text('View featured projects','Ver proyectos destacados',es)+'</a><a href="'+pageLink('films')+'#cp-video-section">'+text('Watch project films','Ver videos de obra',es)+'</a></nav>' : '';
-    const content = contact ? specialized : projectNav+(isHub?related:'')+specialized+comparison(page,es)+(films?'<div id="cp-video-section">'+films+'</div>':'')+originalPosts(page,es)+narrative(page,es)+gallery(page,es)+(!isHub?related:'');
+    const content = contact ? specialized : projectNav+specialized+(isHub?related:'')+comparison(page,es)+(films?'<div id="cp-video-section">'+films+'</div>':'')+originalPosts(page,es)+narrative(page,es)+gallery(page,es)+(!isHub?related:'');
     return '<article class="cp-page" data-cp-page="'+escape(slug)+'">'+hero+content+'</article>';
   }
 
   function directory(es) {
     const cards=[
       ['services','Services','Servicios'],
-      ['service-areas','States and counties','Estados y condados'],
+      ['service-areas','Cities and counties','Ciudades y condados'],
       ['project-stories','Project galleries','Galerías de obras'],
       ['news','From the job site','Desde la obra']
     ].filter(([slug])=>catalog()[slug]);
@@ -204,6 +209,7 @@
     const page=root.matches?.('.cp-page')?root:root.querySelector('.cp-page');
     if(!page || page.dataset.cpMounted) return;
     page.dataset.cpMounted='true';
+    window.EBCAreaDirectory?.mount(page, es);
     const slider=page.querySelector('[data-cp-slider]');
     if(slider) slider.oninput=()=>window.EBCLayout.updateComparison(slider);
     const dialog=page.querySelector('.cp-viewer');
