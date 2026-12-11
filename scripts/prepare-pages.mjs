@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { renderShowcase } from './render-showcase.mjs';
 import { syncProjectGallery } from './sync-project-gallery.mjs';
 export function preparePages(destination = '.pages-site') {
   const root = path.resolve(import.meta.dirname, '..');
@@ -20,6 +21,7 @@ export function preparePages(destination = '.pages-site') {
     fs.cpSync(path.join(root, file), path.join(output, file), { recursive: true });
   }
   syncProjectGallery({ sourcePath: path.join(output, 'news.html'), targetPath: path.join(output, 'projects.html') });
+  renderShowcase(output);
   fs.writeFileSync(path.join(output, '.nojekyll'), '');
   return output;
 }
