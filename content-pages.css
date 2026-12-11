@@ -112,6 +112,3 @@ html:has(.cp-viewer[open]){overflow:hidden}
 .area-source a,.area-status a {color:inherit;text-decoration:underline;}
 .area-directory [hidden] {display:none!important;}
 @media(max-width:600px){.area-filters{grid-template-columns:1fr;}.area-states{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.1rem;}.area-states a{font-size:.94rem;}}
-.area-other-states {margin-top:1.6rem;border-top:1px solid #d4d7d2;padding-top:.85rem;}
-.area-other-states summary {width:fit-content;min-height:2.75rem;align-content:center;font-weight:650;cursor:pointer;}
-.area-other-states summary:focus-visible {outline:3px solid #836a31;outline-offset:3px;}

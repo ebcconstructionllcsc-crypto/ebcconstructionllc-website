@@ -51,7 +51,7 @@ export function renderShowcase(output) {
     return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${title}</title><meta name="description" content="${escape(intro)}"><link rel="canonical" href="${canonical}">
-${page.directoryOnly?'<meta name="robots" content="noindex,follow">':''}<meta name="ebc-release" content="project-films-dec11"><meta name="theme-color" content="#151515">
+<meta name="ebc-release" content="project-films-dec11"><meta name="theme-color" content="#151515">
 <meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${escape(intro)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${socialImage}">
 ${home?verification+organization:''}<link rel="icon" href="./photos/logo.png"><link rel="preload" href="./assets/fonts/raleway-latin.woff2" as="font" type="font/woff2" crossorigin>
 ${home||slug==='california-style'?'<link rel="preload" href="'+escape(poster)+'" as="image" fetchpriority="high">':''}
@@ -67,6 +67,6 @@ ${stylesheet}${javascript}<noscript><style>.ec-estimate-form,.quick-contact,.cin
   for (const alias of ['signature','legacy']) {
     fs.writeFileSync(path.join(output,alias+'.html'),'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>EBC Construction LLC</title><link rel="canonical" href="'+origin+'/"><script>location.replace("./index.html"+location.search+location.hash)</script><meta http-equiv="refresh" content="0;url=./index.html"></head><body><a href="./index.html">EBC Construction LLC</a></body></html>');
   }
-  const urls=Object.keys(catalog).filter(slug=>!catalog[slug].directoryOnly).map(slug=>'<url><loc>'+origin+'/'+(slug==='index'?'':slug+'.html')+'</loc></url>').join('\n');
+  const urls=Object.keys(catalog).map(slug=>'<url><loc>'+origin+'/'+(slug==='index'?'':slug+'.html')+'</loc></url>').join('\n');
   fs.writeFileSync(path.join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'\n</urlset>\n');
 }

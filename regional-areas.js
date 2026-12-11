@@ -58,72 +58,14 @@
   const citySlug = (name, state) => slug(name) + '-' + state.toLowerCase();
 
   const stateList = [
-    ["AL", "Alabama", "Alabama", 67, 595],
-    ["AK", "Alaska", "Alaska", 30, 355],
-    ["AZ", "Arizona", "Arizona", 15, 467],
-    ["AR", "Arkansas", "Arkansas", 75, 626],
-    ["CA", "California", "California", 58, 1622],
-    ["CO", "Colorado", "Colorado", 64, 485],
-    ["CT", "Connecticut", "Connecticut", 9, 215],
-    ["DE", "Delaware", "Delaware", 3, 79],
-    ["FL", "Florida", "Florida", 67, 958],
     ["GA", "Georgia", "Georgia", 159, 676],
-    ["HI", "Hawaii", "Hawái", 5, 163],
-    ["ID", "Idaho", "Idaho", 44, 235],
-    ["IL", "Illinois", "Illinois", 102, 1461],
-    ["IN", "Indiana", "Indiana", 92, 974],
-    ["IA", "Iowa", "Iowa", 99, 1026],
-    ["KS", "Kansas", "Kansas", 105, 740],
-    ["KY", "Kentucky", "Kentucky", 120, 553],
-    ["LA", "Louisiana", "Luisiana", 64, 484],
-    ["ME", "Maine", "Maine", 16, 155],
-    ["MD", "Maryland", "Maryland", 24, 536],
-    ["MA", "Massachusetts", "Massachusetts", 14, 248],
-    ["MI", "Michigan", "Michigan", 83, 745],
-    ["MN", "Minnesota", "Minnesota", 87, 916],
-    ["MS", "Mississippi", "Misisipi", 82, 427],
-    ["MO", "Missouri", "Misuri", 115, 1081],
-    ["MT", "Montana", "Montana", 56, 497],
-    ["NE", "Nebraska", "Nebraska", 93, 593],
-    ["NV", "Nevada", "Nevada", 17, 138],
-    ["NH", "New Hampshire", "Nuevo Hampshire", 10, 100],
-    ["NJ", "New Jersey", "Nueva Jersey", 21, 701],
-    ["NM", "New Mexico", "Nuevo México", 33, 528],
-    ["NY", "New York", "Nueva York", 62, 1293],
     ["NC", "North Carolina", "Carolina del Norte", 100, 785],
-    ["ND", "North Dakota", "Dakota del Norte", 53, 406],
-    ["OH", "Ohio", "Ohio", 88, 1265],
-    ["OK", "Oklahoma", "Oklahoma", 77, 846],
-    ["OR", "Oregon", "Oregón", 36, 426],
-    ["PA", "Pennsylvania", "Pensilvania", 67, 2002],
-    ["RI", "Rhode Island", "Rhode Island", 5, 36],
-    ["SC", "South Carolina", "Carolina del Sur", 46, 475],
-    ["SD", "South Dakota", "Dakota del Sur", 66, 485],
-    ["TN", "Tennessee", "Tennessee", 95, 504],
-    ["TX", "Texas", "Texas", 254, 1864],
-    ["UT", "Utah", "Utah", 29, 334],
-    ["VT", "Vermont", "Vermont", 14, 180],
-    ["VA", "Virginia", "Virginia", 133, 700],
-    ["WA", "Washington", "Washington", 39, 639],
-    ["WV", "West Virginia", "Virginia Occidental", 55, 439],
-    ["WI", "Wisconsin", "Wisconsin", 72, 807],
-    ["WY", "Wyoming", "Wyoming", 23, 205]
+    ["SC", "South Carolina", "Carolina del Sur", 46, 475]
   ];
   const stateIndex = {};
   for (const [code, en, es, counties, places] of stateList) {
     const key = slug(en);
     stateIndex[code] = { code, slug: key, en, es, counties, places };
-    if (pages[key]) continue;
-    pages[key] = {
-      slug: key, state: code, kind: 'state', directoryOnly: true, availabilityByRequest: true,
-      title: [en, es],
-      intro: [
-        'Find your project location in ' + en + ' and ask EBC about availability. Our crew is based in Greer, South Carolina. Edgar will confirm travel before arranging a visit.',
-        'Busca la ubicación de tu obra en ' + es + ' y consulta la disponibilidad de EBC. La cuadrilla tiene su base en Greer, Carolina del Sur. Edgar confirma el traslado antes de agendar una visita.'
-      ],
-      cover: pages['service-areas'].cover, related: []
-    };
-    groups.state.push(key);
   }
   window.EBCAreaStates = stateIndex;
 
