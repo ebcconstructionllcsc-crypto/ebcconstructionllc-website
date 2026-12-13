@@ -88,7 +88,7 @@ window.EBCFilmLibrary = {
       ],
       "src": "media/field-notes/forms-and-rebar.mp4",
       "poster": "media/field-notes/forms-and-rebar.webp",
-      "audio": true,
+      "audio": false,
       "duration": 16
     },
     {
@@ -160,7 +160,7 @@ window.EBCFilmLibrary = {
       ],
       "src": "media/field-notes/crew-yard-sign.mp4",
       "poster": "media/field-notes/crew-yard-sign.webp",
-      "audio": true,
+      "audio": false,
       "duration": 11
     },
     {
