@@ -14,6 +14,11 @@ export function renderShowcase(output) {
   const ctx = vm.createContext({console, URL, URLSearchParams, Map, Set});
   ctx.window = ctx;
   for (const file of shared) vm.runInContext(fs.readFileSync(path.join(source,file),'utf8'), ctx, {filename:file});
+  const greerScript = 'greer-page.js';
+  const greerSource = fs.readFileSync(path.join(source, greerScript));
+  vm.runInContext(greerSource.toString(), ctx, {filename: greerScript});
+  fs.writeFileSync(path.join(output, greerScript), greerSource);
+  const greerVersion = createHash('sha256').update(greerSource).digest('hex').slice(0, 12);
   const catalog = ctx.EBCPageCatalog.pages;
   const versioned = {};
   for (const file of [...styles,...client]) {
@@ -35,14 +40,19 @@ export function renderShowcase(output) {
   const stylesheet=styles.map(file=>'<link rel="stylesheet" href="'+versioned[file]+'">').join('');
   function pageHtml(slug, page) {
     const home=slug==='index', canonical=home?origin+'/':origin+'/'+slug+'.html';
-    const heading=home?'California Style Concrete':page.title[0].replace(/[.\s]+$/,'');
+    const heading=home?'California Style Concrete':(page.heading || page.title)[0].replace(/[.\s]+$/,'');
     const intro=home?'California Style driveways, patios and outdoor spaces in Upstate South Carolina. Explore the project gallery or request an estimate from Edgar.':page.intro[0];
     const title=escape(heading)+' | EBC Construction LLC';
     const poster=home||slug==='california-style'?ctx.EBCFilmLibrary.background.poster:page.cover;
     const socialImage=escape(new URL(poster || './photos/hero-patio.webp',origin).href);
     const nav=ctx.EBCLayout.links(false,slug);
     const includeDirectory = slug === 'service-areas' || page.kind === 'state';
-    const javascript = client.filter(file => file !== 'area-directory.js' || includeDirectory)
+    const pageScripts = slug === 'greer-sc' ? [...client] : client;
+    if (slug === 'greer-sc') {
+      pageScripts.splice(pageScripts.indexOf('navigation.js'), 0, greerScript);
+      versioned[greerScript] = './' + greerScript + '?v=' + greerVersion;
+    }
+    const javascript = pageScripts.filter(file => file !== 'area-directory.js' || includeDirectory)
       .map(file => '<script defer src="' + versioned[file] + '"></script>').join('');
     const locationData = page.kind === 'state'
       ? JSON.parse(fs.readFileSync(path.join(source, 'assets', 'locations', page.state.toLowerCase() + '.json'), 'utf8'))
