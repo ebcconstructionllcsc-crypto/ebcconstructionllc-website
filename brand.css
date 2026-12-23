@@ -344,3 +344,5 @@ button.ebc-film-toggle{position:absolute;right:14px;bottom:14px;z-index:2;displa
 .ec-detail-link{display:inline-block;margin-top:.75rem;color:inherit;text-underline-offset:3px}
 .eg-compare .eg-before,.eg-compare .eg-after,.cp-compare-tags span{transition:opacity .12s}
 .eg-compare.hide-before .eg-before,.cp-compare.hide-before .cp-compare-tags span:first-child,.eg-compare.hide-after .eg-after,.cp-compare.hide-after .cp-compare-tags span:last-child{opacity:0}
+
+.ebc-edgar-film{display:block;justify-self:center;width:min(100%,380px,41svh);height:auto;aspect-ratio:512/910;object-fit:contain;background:#141414;border-radius:1rem;scroll-margin-top:94px}

@@ -21,7 +21,7 @@ window.EBCLayout = (() => {
       '<div class="hero-shade"></div><div class="hero-text"><h1>'+t(es,'California Style Concrete','Concreto California Style')+
       '</h1><p>'+t(es,'Driveways, patios and outdoor spaces in Upstate South Carolina.','Entradas, patios y espacios exteriores en el norte de Carolina del Sur.')+
       '</p><div class="hero-buttons"><a class="hero-primary" href="#contact">'+t(es,'Get a free estimate','Pide un estimado gratis')+
-      '</a><a class="hero-secondary" href="./films.html#cp-video-section">'+t(es,'Watch our work','Ver las obras en video')+'</a></div></div></section>';
+      '</a><a class="hero-secondary" href="#edgar-film" data-watch-edgar>'+t(es,'▶ Watch Edgar · 0:47','▶ Ver a Edgar · 0:47')+'</a></div></div></section>';
   }
   function allLink(slug,label) {
     return '<div class="shell-more"><a href="'+pageHref(slug)+'">'+label+'</a></div>';

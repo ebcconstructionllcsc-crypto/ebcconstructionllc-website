@@ -22,10 +22,10 @@ window.EBCSections = (() => {
     ];
     return `<section class="ebs" id="about"><div class="ebs-inner">
       <div class="ebs-stats ebs-reveal">${stats.map(([num, label]) => `<div><strong>${num}</strong><span>${at(label, es)}</span></div>`).join('')}</div>
-      <div class="ebs-about-grid"><div class="ebs-about-image ebs-reveal"><img loading="lazy" width="720" height="540" src="${img('gallery-20261002/ebc-site-trailer-720.webp')}" alt="${es ? 'Remolque de EBC Construction en una obra' : 'EBC Construction trailer on site'}"></div>
+      <div class="ebs-about-grid"><video id="edgar-film" class="ebc-edgar-film" controls playsinline preload="none" width="512" height="910" poster="./media/edgar-upstate.jpg" src="./media/edgar-upstate.mp4" aria-label="${es ? 'Edgar Aguilar presenta EBC Construction (en inglés)' : 'Edgar Aguilar introduces EBC Construction'}"></video>
       <div class="ebs-about-copy ebs-reveal"><p class="ebs-kicker">${es ? 'Sobre EBC' : 'About EBC'}</p><h2>${es ? 'De Greer a todo el Upstate.' : 'From Greer, across the Upstate.'}</h2>
       <p>${es ? 'Edgar Bolaños Aguilar fundó EBC Construction en Greer, Carolina del Sur. Construimos entradas, patios y espacios exteriores para los vecinos de nuestra región. Nuestros cortes en diamante y bordes curvos le dan al concreto el acabado California Style que distingue a EBC.' : 'Edgar Bolaños Aguilar founded EBC Construction in Greer, South Carolina. We build driveways, patios and outdoor spaces for homeowners across the Upstate. Diamond-pattern joints and curved edges give our California Style concrete its distinctive finish.'}</p>
-      <blockquote><span lang="en">“The concrete patio Edgar did for me turned out amazing!”</span><cite>Jarrett Sosnowski · Google</cite></blockquote></div></div>
+      <blockquote><span lang="en">“The concrete patio Edgar did for me turned out amazing!”</span><cite>Jarrett Sosnowski · Google</cite></blockquote><a href="./films.html#cp-video-section">${es ? 'Ver más videos de obras' : 'Watch more project videos'} →</a></div></div>
       </div></section>`;
   }
 

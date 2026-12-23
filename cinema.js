@@ -107,6 +107,17 @@
     const bg=[...root.querySelectorAll('[data-moving-surface]')].map(box=>({video:box.querySelector('video'),btn:box.parentElement.querySelector('[data-cinema-controls]'),inView:false,manual:null}));
     function attach(v){if(!v.hasAttribute('src')&&v.dataset.cinSrc)v.src=v.dataset.cinSrc}
     function play(v){attach(v);const attempt=v.play();if(attempt?.catch)attempt.catch(()=>{v.dataset.rejected='1'})}
+    const intro=root.querySelector('#edgar-film');
+    if(intro){
+      intro.addEventListener('play',()=>otherAudio(intro),opts);
+      root.querySelector('[data-watch-edgar]')?.addEventListener('click',event=>{
+        if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();
+        intro.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
+        intro.focus({preventScroll:true});
+        intro.play().catch(()=>{});
+      },opts);
+    }
     function otherAudio(v){root.querySelectorAll('video').forEach(other=>{if(v!==other&&!other.paused&&!other.muted)other.pause()})}
     function sync(item){
       const {btn,video}=item;if(!btn)return;
