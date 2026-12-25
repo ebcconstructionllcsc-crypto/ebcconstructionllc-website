@@ -86,7 +86,98 @@ permalink: /index.html
 }
 </script><link rel="icon" href="./photos/logo.png"><link rel="preload" href="./assets/fonts/raleway-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/cruz/timeline-hero-opening.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="./brand.css?v=f78b3ea3ad7d"><link rel="stylesheet" href="./content-pages.css?v=dd43c91c69ab"><link rel="stylesheet" href="./cinema.css?v=36ac82e4f151"><link rel="stylesheet" href="./film-dividers.css?v=bed97bb940a3"><link rel="stylesheet" href="./assets/reference-motion.css?v=portfolio-1"><script defer src="./site-pages-data.js?v=5ac3ca3dbbbf"></script><script defer src="./regional-areas.js?v=0ab884c18605"></script><script defer src="./film-library.js?v=2fdc87d67fec"></script><script defer src="./layout.js?v=cc4ab3980a9e"></script><script defer src="./brand.js?v=1ce3750905fb"></script><script defer src="./cinema.js?v=080f7bc933a7"></script><script defer src="./content-pages.js?v=4c5e9513facf"></script><script defer src="./navigation.js?v=14d349e1799b"></script><script defer src="./analytics.js?v=69629bfdb9ef"></script><noscript><style>.ec-estimate-form,.quick-contact,.cinema-back-controls{display:none}.ebs-reveal{opacity:1;transform:none}.basic-links{display:flex;flex-wrap:wrap;gap:1rem;padding:1rem}.site-top{position:static;background:#171717}</style></noscript></head>
+<link rel="stylesheet" href="./brand.css?v=f78b3ea3ad7d"><link rel="stylesheet" href="./content-pages.css?v=dd43c91c69ab"><link rel="stylesheet" href="./cinema.css?v=36ac82e4f151"><link rel="stylesheet" href="./film-dividers.css?v=bed97bb940a3"><link rel="stylesheet" href="./assets/reference-motion.css?v=portfolio-1"><style>
+#main #projects #project-gallery .eg-grid.by-service {display:block;grid-template-columns:none}
+#project-gallery:has(.by-service .work-group) .eg-filters,#project-gallery:has(.by-service .work-group) .eg-more {display:none!important}
+#project-gallery .work-group {margin:clamp(36px,6vw,82px) 0 0;scroll-margin-top:100px}
+#project-gallery .work-group h4 {font:inherit;font-size:clamp(1.5rem,3vw,2.6rem);font-weight:650;line-height:1.15;letter-spacing:-.035em;margin:0 0 18px}
+#project-gallery .work-photos {display:grid;gap:clamp(14px,2vw,26px);grid-template-columns:repeat(2,minmax(0,1fr))}
+#main #projects .by-service .work-photos .eg-tile {grid-column:auto;grid-row:auto;aspect-ratio:4/3;width:100%}
+#main #projects .by-service .work-photos .eg-tile:first-child:nth-last-child(odd) {grid-column:1/-1;aspect-ratio:2/1}
+#main #projects .by-service .work-photos .eg-tile img {object-position:center}
+#main #projects .by-service .work-photos .eg-tile:focus-visible {outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:760px){
+ #project-gallery .work-photos {grid-template-columns:minmax(0,1fr)}
+ #main #projects .by-service .work-photos .eg-tile:first-child:nth-last-child(odd) {aspect-ratio:4/3}
+ #main #projects .by-service .work-photos .eg-tile::after {opacity:1;text-align:left}
+}
+.ec-estimate-form .ec-coupon {grid-column:1/-1}
+.ec-estimate-form .ec-coupon small {display:block;font-size:.9rem;line-height:1.4;margin-top:.4rem}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded',function(){
+ const spanish=()=>document.documentElement.lang.startsWith('es');
+ const groups=[
+ ['Driveways & extensions','Entradas y ampliaciones',[0,5,7,10,14,15,26]],
+ ['Porches & decks','Porches y terrazas',[6,12,22,29]],
+ ['Patios & stamped concrete','Patios y concreto estampado',[2,18]],
+ ['Walkways & steps','Banquetas y escalones',[23,30]],
+ ['Concrete slabs','Losas de concreto',[20]],
+ ['Retaining walls','Muros de contención',[1,11,19,25]],
+ ['Landscaping & sod','Paisajismo y césped',[4,9,17,21,28]],
+ ['Welding & fabrication','Soldadura y fabricación',[3,8,13,16,24,27]]
+ ];
+ function arrange(grid){
+   const section=grid.closest('#projects');
+   if(!section || !window.EBCGallery || grid.querySelector('.work-group')) return;
+   if(!section.querySelector('[data-eg-filter="all"][aria-pressed="true"]')) window.EBCGallery.select('all',false);
+   grid.style.display='none';
+   try {
+     for(let i=0;i<50;i++){
+       const more=section.querySelector('[data-eg-more]');
+       if(!more || !more.textContent.includes('+')) break;
+       const count=grid.children.length;
+       more.click();
+       if(grid.children.length<=count) break;
+     }
+     const photos=Array.from(grid.querySelectorAll('.eg-tile'));
+     if(photos.length<31)return;
+     const frag=document.createDocumentFragment();
+     const used=new Set();
+     function add(title,items){
+       const block=document.createElement('div'),heading=document.createElement('h4'),list=document.createElement('div');
+       block.className='work-group';heading.textContent=title;list.className='work-photos';
+       for(const photo of items){used.add(photo);list.append(photo);}
+       block.append(heading,list);frag.append(block);
+     }
+     groups.forEach(([en,es,ids])=>add(spanish()?es:en,ids.map(i=>photos[i])));
+     const rest=photos.filter(photo=>!used.has(photo));
+     if(rest.length) add(spanish()?'Más proyectos':'More projects',rest);
+     grid.classList.add('by-service');grid.replaceChildren(frag);
+   } finally {grid.style.removeProperty('display');}
+ }
+ const active=()=>Date.now()<Date.parse('2027-01-16T00:00:00-05:00');
+ let saved=new URLSearchParams(location.search).get('promo')?.trim().toUpperCase()==='EBC500'?'EBC500':'';
+ function coupon(form){
+   if(!active() || form.querySelector('.ec-coupon'))return;
+   const desc=form.querySelector('textarea[name="description"]')?.closest('label');if(!desc)return;
+   const label=document.createElement('label');label.className='ec-field ec-coupon';
+   label.innerHTML='<span></span><input type="text" maxlength="24" autocomplete="off" placeholder="EBC500" aria-describedby="ebc-offer-note"><small id="ebc-offer-note" role="status"></small>';
+   desc.before(label);
+   const input=label.querySelector('input'),note=label.querySelector('small');input.value=saved;
+   const valid=()=>active() && input.value.trim().toUpperCase()==='EBC500';
+   function sync(){
+     saved=input.value;
+     const es=spanish(),bad=active()&&saved.trim()&&!valid();
+     label.querySelector('span').textContent=es?'Código de descuento (opcional)':'Promo code (optional)';
+     label.hidden=!active();
+     const msg=es?'Escribe EBC500 o deja el campo vacío.':'Enter EBC500 or leave blank.';
+     input.setCustomValidity(bad?msg:'');
+     note.textContent=bad?msg:valid()?(es?'EBC500 incluido. Descuento de 500 USD en tu estimado.':'EBC500 included. Get 500 USD off your estimate.'):(es?'Usa EBC500 para ahorrar 500 USD hasta el 15 de enero de 2027.':'Use EBC500 for 500 USD off through January 15, 2027.');
+   }
+   input.addEventListener('input',sync);sync();
+   form.addEventListener('formdata',e=>{if(valid())e.formData.set('description',('[EBC500 - 500 USD OFF] '+(e.formData.get('description')||'')).trim());});
+   form.addEventListener('reset',()=>setTimeout(sync,0));
+   const until=Date.parse('2027-01-16T00:00:00-05:00')-Date.now();
+   if(until>0&&until<2147483647)setTimeout(sync,until+50);
+ }
+ function update(){
+   const grid=document.querySelector('#project-gallery .eg-grid');if(grid)arrange(grid);
+   document.querySelectorAll('.ec-estimate-form').forEach(coupon);
+ }
+ update();new MutationObserver(update).observe(document.getElementById('main'),{childList:true,subtree:true});
+});
+</script><script defer src="./site-pages-data.js?v=5ac3ca3dbbbf"></script><script defer src="./regional-areas.js?v=0ab884c18605"></script><script defer src="./film-library.js?v=2fdc87d67fec"></script><script defer src="./layout.js?v=cc4ab3980a9e"></script><script defer src="./brand.js?v=1ce3750905fb"></script><script defer src="./cinema.js?v=080f7bc933a7"></script><script defer src="./content-pages.js?v=4c5e9513facf"></script><script defer src="./navigation.js?v=14d349e1799b"></script><script defer src="./analytics.js?v=69629bfdb9ef"></script><noscript><style>.ec-estimate-form,.quick-contact,.cinema-back-controls{display:none}.ebs-reveal{opacity:1;transform:none}.basic-links{display:flex;flex-wrap:wrap;gap:1rem;padding:1rem}.site-top{position:static;background:#171717}</style></noscript></head>
 <body><a class="shell-skip" href="#main">Skip to content</a><header class="site-top"><div class="site-nav"><a href="./index.html" aria-label="EBC Construction" class="ebc-lockup"><span class="ebc-mark"></span><span class="ebc-wordmark">EBC<small>Construction LLC</small></span></a><nav class="nav-wide" aria-label="Main navigation"><a href="./index.html" aria-current="page">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./projects.html">Projects</a><a href="./films.html">Videos</a><a href="./service-areas.html">Service areas</a><a href="./contact.html">Contact</a></nav></div><noscript><nav class="basic-links"><a href="./index.html" aria-current="page">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a><a href="./projects.html">Projects</a><a href="./films.html">Videos</a><a href="./service-areas.html">Service areas</a><a href="./contact.html">Contact</a></nav></noscript></header>
 <main id="main" tabindex="-1"><section id="home" class="shell-hero" aria-label="EBC Construction"><div class="cinema-backdrop" data-moving-surface><video loop muted playsinline preload="none" data-cin-src="media/cruz/timeline-hero-opening.mp4" poster="media/cruz/timeline-hero-opening.webp" aria-label="Anderson · Timeline"></video></div><div class="cinema-back-controls" data-cinema-controls data-play="Play video" data-pause="Pause video" data-on="Sound on" data-off="Mute"><button type="button" data-movie-play aria-label="Play video"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 12 8-12 8z" fill="currentColor" stroke="none"/></svg></button><button type="button" data-movie-volume aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m11 5-5 4H3v6h3l5 4zM16 9l5 6m0-6-5 6"/></svg><span>Sound on</span></button></div><div class="hero-shade"></div><div class="hero-text"><h1>California Style Concrete</h1><p>Driveways, patios and outdoor spaces in Upstate South Carolina.</p><div class="hero-buttons"><a class="hero-primary" href="#contact">Get a free estimate</a><a class="hero-secondary" href="#edgar-film" data-watch-edgar>▶ Watch Edgar · 0:47</a></div></div></section><section class="ebs" id="about"><div class="ebs-inner">
       <div class="ebs-stats ebs-reveal"><div><strong>2026</strong><span>Year founded</span></div><div><strong>7</strong><span>Upstate cities served</span></div><div><strong>3</strong><span>States in our service area</span></div></div>
