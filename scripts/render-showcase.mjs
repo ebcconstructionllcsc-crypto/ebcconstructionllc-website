@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 
 const origin = 'https://ebcconstructionllc.com';
 const source = path.resolve(import.meta.dirname, '..');
-const styles = ['brand.css','content-pages.css','cinema.css','film-dividers.css'];
+const styles = ['brand.css','content-pages.css','cinema.css','film-dividers.css','assets/reference-motion.css'];
 const shared = ['site-pages-data.js','regional-areas.js','film-library.js','layout.js','brand.js','cinema.js','area-directory.js','content-pages.js'];
 const client = [...shared,'navigation.js','analytics.js'];
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
