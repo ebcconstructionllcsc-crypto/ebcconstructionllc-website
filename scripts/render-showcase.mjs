@@ -103,6 +103,43 @@ window.addEventListener('DOMContentLoaded',function(){
 });
 </script>`;
 
+const projectIntro = String.raw`<style>
+#main .cp-page:has(.service-portfolio) .cp-hero{height:auto;min-height:0;padding:clamp(42px,5vw,74px) 0 36px;display:grid;align-items:center}
+#main .cp-page:has(.service-portfolio) .cp-hero-content{position:relative;inset:auto;min-height:0;width:100%;padding:0}
+#main .cp-page:has(.service-portfolio) .cp-hero h1{font-size:clamp(2.1rem,5vw,4rem)}
+#main #projects.service-portfolio{padding:clamp(24px,4vw,52px) 0;scroll-margin-top:85px}
+#main .service-portfolio .eg-heading,#main .service-portfolio .eg-showcase{display:none}
+#main .service-portfolio .eg-collection{margin:0;padding:0;border:0;scroll-margin-top:90px}
+#main .service-portfolio .work-group:first-child{margin-top:22px}
+#main .service-portfolio .eg-wrap{width:min(96%,1440px);margin-inline:auto}
+#main .service-portfolio .work-group h4{padding-inline:4px}
+@media(max-width:760px){#main .cp-page:has(.service-portfolio) .cp-hero p{display:none}#main .cp-page:has(.service-portfolio) .cp-hero{padding:34px 0 24px}}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded',function(){
+ const main=document.getElementById('main');
+ function install(){
+   const directory=main.querySelector('#cp-directory');
+   if(!directory || !window.EBCGallery)return;
+   const es=document.documentElement.lang.startsWith('es');
+   const old=main.querySelector('.service-portfolio');
+   if(old && old.dataset.locale===String(es))return;
+   if(old)old.remove();
+   const anchor=main.querySelector('.cp-project-nav') || directory;
+   anchor.insertAdjacentHTML('beforebegin',window.EBCGallery.html(es));
+   const gallery=anchor.previousElementSibling;
+   gallery.classList.add('service-portfolio');gallery.dataset.locale=String(es);
+   gallery.setAttribute('aria-labelledby','portfolio-heading');
+   const heading=gallery.querySelector('.eg-collection h3');
+   heading.id='portfolio-heading';heading.textContent=es?'Fotos por servicio':'Photos by service';
+   const explore=main.querySelector('.cp-actions a[href="#cp-directory"]');
+   if(explore)explore.href='#project-gallery';
+   window.EBCGallery.mount(gallery,es);
+ }
+ install();const watch=new MutationObserver(install);watch.observe(main,{childList:true,subtree:true});watch.observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+});
+</script>`;
+
 export function renderShowcase(output) {
   const ctx = vm.createContext({console, URL, URLSearchParams, Map, Set});
   ctx.window = ctx;
@@ -158,13 +195,13 @@ export function renderShowcase(output) {
 <meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${escape(intro)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${socialImage}">
 ${home?verification+organization:''}<link rel="icon" href="./photos/logo.png"><link rel="preload" href="./assets/fonts/raleway-latin.woff2" as="font" type="font/woff2" crossorigin>
 ${home||slug==='california-style'?'<link rel="preload" href="'+escape(poster)+'" as="image" fetchpriority="high">':''}
-${stylesheet}${home?'<link rel="stylesheet" href="./assets/reference-motion.css?v=portfolio-1">'+portfolioAndOffer:''}${javascript}<noscript><style>.ec-estimate-form,.quick-contact,.cinema-back-controls{display:none}.ebs-reveal{opacity:1;transform:none}.basic-links{display:flex;flex-wrap:wrap;gap:1rem;padding:1rem}.site-top{position:static;background:#171717}</style></noscript></head>
+${stylesheet}${home?'<link rel="stylesheet" href="./assets/reference-motion.css?v=portfolio-1">'+portfolioAndOffer:slug==='projects'?'<link rel="stylesheet" href="./assets/reference-motion.css?v=portfolio-1">'+projectIntro+portfolioAndOffer:''}${javascript}<noscript><style>.ec-estimate-form,.quick-contact,.cinema-back-controls{display:none}.ebs-reveal{opacity:1;transform:none}.basic-links{display:flex;flex-wrap:wrap;gap:1rem;padding:1rem}.site-top{position:static;background:#171717}</style></noscript></head>
 <body><a class="shell-skip" href="#main">Skip to content</a><header class="site-top"><div class="site-nav"><a href="./index.html" aria-label="EBC Construction" class="ebc-lockup"><span class="ebc-mark"></span><span class="ebc-wordmark">EBC<small>Construction LLC</small></span></a><nav class="nav-wide" aria-label="Main navigation">${nav}</nav></div><noscript><nav class="basic-links">${nav}</nav></noscript></header>
 <main id="main" tabindex="-1">${body}</main><div class="footer-host"><footer class="basic-links"><a href="tel:+18644502954">Edgar · (864) 450-2954</a> · <a href="sms:+18644502954">Text Edgar</a> · <a href="./contact.html">Free estimate</a></footer></div><aside class="quick-contact"></aside></body></html>`;
   }
   for (const [slug, page] of Object.entries(catalog)) {
     if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('Invalid page name '+slug);
-    fs.writeFileSync(path.join(output,slug+'.html'),pageHtml(slug,page) + (slug === 'index' ? '\n' : ''));
+    fs.writeFileSync(path.join(output,slug+'.html'),pageHtml(slug,page) + (slug === 'index' || slug === 'projects' ? '\n' : ''));
   }
   // Keep older shared homepage links, including their query strings and fragments.
   for (const alias of ['signature','legacy']) {
