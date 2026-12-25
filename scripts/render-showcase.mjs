@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 
 const origin = 'https://ebcconstructionllc.com';
 const source = path.resolve(import.meta.dirname, '..');
-const styles = ['brand.css','content-pages.css','cinema.css','film-dividers.css','assets/reference-motion.css'];
+const styles = ['brand.css','content-pages.css','cinema.css','film-dividers.css'];
 const shared = ['site-pages-data.js','regional-areas.js','film-library.js','layout.js','brand.js','cinema.js','area-directory.js','content-pages.js'];
 const client = [...shared,'navigation.js','analytics.js'];
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -65,7 +65,7 @@ export function renderShowcase(output) {
 <meta property="og:type" content="website"><meta property="og:title" content="${title}"><meta property="og:description" content="${escape(intro)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${socialImage}">
 ${home?verification+organization:''}<link rel="icon" href="./photos/logo.png"><link rel="preload" href="./assets/fonts/raleway-latin.woff2" as="font" type="font/woff2" crossorigin>
 ${home||slug==='california-style'?'<link rel="preload" href="'+escape(poster)+'" as="image" fetchpriority="high">':''}
-${stylesheet}${javascript}<noscript><style>.ec-estimate-form,.quick-contact,.cinema-back-controls{display:none}.ebs-reveal{opacity:1;transform:none}.basic-links{display:flex;flex-wrap:wrap;gap:1rem;padding:1rem}.site-top{position:static;background:#171717}</style></noscript></head>
+${stylesheet}${home?'<link rel="stylesheet" href="./assets/reference-motion.css?v=portfolio-1">':''}${javascript}<noscript><style>.ec-estimate-form,.quick-contact,.cinema-back-controls{display:none}.ebs-reveal{opacity:1;transform:none}.basic-links{display:flex;flex-wrap:wrap;gap:1rem;padding:1rem}.site-top{position:static;background:#171717}</style></noscript></head>
 <body><a class="shell-skip" href="#main">Skip to content</a><header class="site-top"><div class="site-nav"><a href="./index.html" aria-label="EBC Construction" class="ebc-lockup"><span class="ebc-mark"></span><span class="ebc-wordmark">EBC<small>Construction LLC</small></span></a><nav class="nav-wide" aria-label="Main navigation">${nav}</nav></div><noscript><nav class="basic-links">${nav}</nav></noscript></header>
 <main id="main" tabindex="-1">${body}</main><div class="footer-host"><footer class="basic-links"><a href="tel:+18644502954">Edgar · (864) 450-2954</a> · <a href="sms:+18644502954">Text Edgar</a> · <a href="./contact.html">Free estimate</a></footer></div><aside class="quick-contact"></aside></body></html>`;
   }
