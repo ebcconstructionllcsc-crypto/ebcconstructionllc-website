@@ -71,7 +71,7 @@ ${stylesheet}${home?'<link rel="stylesheet" href="./assets/reference-motion.css?
   }
   for (const [slug, page] of Object.entries(catalog)) {
     if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('Invalid page name '+slug);
-    fs.writeFileSync(path.join(output,slug+'.html'),pageHtml(slug,page));
+    fs.writeFileSync(path.join(output,slug+'.html'),pageHtml(slug,page) + (slug === 'index' ? '\n' : ''));
   }
   // Keep older shared homepage links, including their query strings and fragments.
   for (const alias of ['signature','legacy']) {
