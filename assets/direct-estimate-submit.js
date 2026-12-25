@@ -22,6 +22,45 @@
 
   const ENDPOINT = 'https://tcjtodjxxszhhmsvqtge.supabase.co/functions/v1/submit-website-lead';
   const REQUEST_TIMEOUT_MS = 90000;
+  // Holiday offer ends at midnight Eastern after January 15.
+  const offerOpen = () => Date.now() < Date.parse('2027-01-16T00:00:00-05:00');
+  const projectField = form.querySelector('#project');
+  const promoBox = document.createElement('div');
+  promoBox.className = 'estimate-field';
+  promoBox.style.cssText = 'grid-column:1/-1;padding:16px;border:1px solid #b89452;border-radius:14px';
+  promoBox.innerHTML = '<label for="ebc-promo"></label><input id="ebc-promo" type="text" autocomplete="off" maxlength="30" placeholder="EBC500" aria-describedby="promo-status"><small id="promo-status" role="status"></small>';
+  const promoInput = promoBox.querySelector('input');
+  const promoReview = document.createElement('p');
+  const promoValid = () => offerOpen() && promoInput.value.trim().toUpperCase() === 'EBC500';
+  function showPromo() {
+    const es = document.documentElement.lang === 'es';
+    const active = offerOpen();
+    promoBox.hidden = !active;
+    promoBox.querySelector('label').textContent = es ? 'Código de descuento (opcional)' : 'Promo code (optional)';
+    const confirmed = es ? 'EBC500 · Solicitud de $500 de descuento incluida. EBC aplicará el descuento al preparar tu estimado.' : 'EBC500 · $500 off requested. EBC will apply the discount when preparing your estimate.';
+    const hint = es ? 'Escribe EBC500 para ahorrar $500 en cualquier servicio hasta el 15 de enero de 2027.' : 'Enter EBC500 for $500 off any service through January 15, 2027.';
+    const invalid = es ? 'Código incorrecto. Usa EBC500 o deja el campo vacío.' : 'Invalid code. Use EBC500 or leave this field blank.';
+    promoBox.querySelector('small').textContent = promoValid() ? confirmed : promoInput.value.trim() ? invalid : hint;
+    promoInput.setCustomValidity(active && promoInput.value.trim() && !promoValid() ? invalid : '');
+    promoReview.hidden = !promoValid();
+    promoReview.textContent = promoValid() ? confirmed : '';
+    projectField.maxLength = promoValid() ? 4960 : 5000;
+    projectField.setCustomValidity(promoValid() && projectField.value.length > 4960 ? (es ? 'Reduce la descripción a 4960 caracteres.' : 'Shorten the description to 4960 characters.') : '');
+  }
+  if (projectField && offerOpen()) {
+    projectField.closest('.estimate-field')?.before(promoBox);
+    actions.before(promoReview);
+    promoInput.addEventListener('input', showPromo);
+    projectField.addEventListener('input', showPromo);
+    window.addEventListener('ebc:languagechange', showPromo);
+    form.addEventListener('reset', () => setTimeout(showPromo, 0));
+    if (new URLSearchParams(location.search).get('promo')?.toUpperCase() === 'EBC500') promoInput.value = 'EBC500';
+    showPromo();
+    const expiry = setInterval(() => {
+      if (!offerOpen()) { clearInterval(expiry); if (!submitted) showPromo(); }
+    }, 30000);
+  }
+
   const requestControls = [...form.querySelectorAll('input, select, textarea, #use-location, button[type="submit"]')];
 
   let sending = false;
@@ -230,7 +269,7 @@
     body.append('address', form.querySelector('#address')?.value.trim() || '');
     body.append('service', form.querySelector('#service')?.value.trim() || '');
     body.append('preferred_timing', form.querySelector('#timeline')?.value.trim() || '');
-    body.append('project', form.querySelector('#project')?.value.trim() || '');
+    body.append('project', (projectField?.value.trim() || '') + (promoValid() ? '\n[Promo EBC500 - $500 OFF]' : ''));
     body.append('locale', document.documentElement.lang || 'en');
     body.append('consent_to_contact', form.querySelector('#consent')?.checked ? 'true' : 'false');
     body.append('company_website', '');
