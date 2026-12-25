@@ -37,8 +37,8 @@
     const active = offerOpen();
     promoBox.hidden = !active;
     promoBox.querySelector('label').textContent = es ? 'Código de descuento (opcional)' : 'Promo code (optional)';
-    const confirmed = es ? 'EBC500 · Solicitud de $500 de descuento incluida. EBC aplicará el descuento al preparar tu estimado.' : 'EBC500 · $500 off requested. EBC will apply the discount when preparing your estimate.';
-    const hint = es ? 'Escribe EBC500 para ahorrar $500 en cualquier servicio hasta el 15 de enero de 2027.' : 'Enter EBC500 for $500 off any service through January 15, 2027.';
+    const confirmed = es ? 'EBC500 · Solicitud de 500 USD de descuento incluida. EBC aplicará el descuento al preparar tu estimado.' : 'EBC500 · 500 USD off requested. EBC will apply the discount when preparing your estimate.';
+    const hint = es ? 'Escribe EBC500 para ahorrar 500 USD en cualquier servicio hasta el 15 de enero de 2027.' : 'Enter EBC500 for 500 USD off any service through January 15, 2027.';
     const invalid = es ? 'Código incorrecto. Usa EBC500 o deja el campo vacío.' : 'Invalid code. Use EBC500 or leave this field blank.';
     promoBox.querySelector('small').textContent = promoValid() ? confirmed : promoInput.value.trim() ? invalid : hint;
     promoInput.setCustomValidity(active && promoInput.value.trim() && !promoValid() ? invalid : '');
@@ -269,7 +269,7 @@
     body.append('address', form.querySelector('#address')?.value.trim() || '');
     body.append('service', form.querySelector('#service')?.value.trim() || '');
     body.append('preferred_timing', form.querySelector('#timeline')?.value.trim() || '');
-    body.append('project', (projectField?.value.trim() || '') + (promoValid() ? '\n[Promo EBC500 - $500 OFF]' : ''));
+    body.append('project', (projectField?.value.trim() || '') + (promoValid() ? '\n[Promo EBC500 - 500 USD OFF]' : ''));
     body.append('locale', document.documentElement.lang || 'en');
     body.append('consent_to_contact', form.querySelector('#consent')?.checked ? 'true' : 'false');
     body.append('company_website', '');
