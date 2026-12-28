@@ -3866,8 +3866,8 @@ window.EBCPageCatalog = {
             "Conoce su experiencia con EBC."
           ],
           "text": [
-            "Customer reviews on Google. Each card links directly to the original review. 5.0 out of 5 · 11 Google reviews · Checked December 3, 2026",
-            "Reseñas de clientes en Google. Cada tarjeta enlaza directamente a la reseña original. 5.0 de 5 · 11 reseñas de Google · Revisadas el 3 de diciembre de 2026"
+            "Customer reviews on Google. Each card links to the original review or our Google Business Profile. 5.0 out of 5 · 12 Google reviews · Checked December 28, 2026",
+            "Reseñas de clientes en Google. Cada tarjeta enlaza a la reseña original o a nuestro Perfil de Empresa en Google. 5.0 de 5 · 12 reseñas de Google · Revisadas el 28 de diciembre de 2026"
           ]
         },
         {

@@ -93,6 +93,8 @@ window.EBCSections = (() => {
   }
 
   const reviews = [
+    ["Pavlo Mykhaylenko", text("Great work.very honest  and professional workers,they know what they doing.Very easy to work with. Reasonable  prices.They clean after themselves", "Gran trabajo. Trabajadores muy honestos y profesionales; saben lo que hacen. Muy fácil trabajar con ellos. Precios razonables. Limpian después de terminar."), "https://maps.google.com/maps?cid=7795189015929654933", true],
+    ["Cam Epps", text("Incredible work and very professional. We love our patio and the diamond expansion lines that Edgar and his crew did. Unlike anything else I’ve seen. This guy has a gift.", "Trabajo increíble y muy profesional. Nos encanta nuestro patio y las juntas de expansión en diamante que Edgar y su equipo hicieron. No se parece a nada que haya visto antes. Este hombre tiene un don."), "https://maps.google.com/maps?cid=7795189015929654933", true],
     ['Jarrett Sosnowski', text('The concrete patio Edgar did for me turned out amazing!', '¡El patio de concreto que Edgar me hizo quedó increíble!'), 'https://www.google.com/maps/reviews/data=!4m4!14m3!1m2!2m1!1sCi9DQUlRQUNvZENodHljRjlvT200d2VqWnNVR05YZVhaNGJ6SjNOMWxDZFU1eU9HYxAB'],
     ['Andres Londono', text('We are extremely happy with how our driveway looks after EBC completed the extension!', '¡Estamos muy contentos con cómo quedó nuestra entrada después de que EBC terminó la ampliación!'), 'https://maps.app.goo.gl/6uTV5XoGNbAy4a2G8'],
     ['Emily Beshay', text('They kept the project schedule, respect our budget, and maintained a clean, safe job site.', 'Cumplieron con el calendario del proyecto, respetaron nuestro presupuesto y mantuvieron la obra limpia y segura.'), 'https://maps.app.goo.gl/gifpnq3R9hmpe2tt5']
@@ -101,10 +103,10 @@ window.EBCSections = (() => {
   function testimonials(es) {
     return `<section id="testimonials" class="ebs"><div class="ebs-inner ebs-review-inner">
       ${heading(es ? 'Reseñas' : 'Testimonials', es ? 'Palabras de nuestros clientes' : 'From our homeowners')}
-      <div class="ebs-feedback ebs-reveal">${reviews.map(([name, review, source], i) => `<div data-ebs-review="${i}" ${i ? 'hidden' : ''}>
+      <div class="ebs-feedback ebs-reveal">${reviews.map(([name, review, source, profileLink], i) => `<div data-ebs-review="${i}" ${i ? 'hidden' : ''}>
       <blockquote>“${at(review, es)}”</blockquote><div class="ebs-stars" aria-label="${es ? '5 de 5 estrellas' : '5 out of 5 stars'}">★★★★★</div>
       <strong>${name}</strong><small>${es ? 'Reseña de Google · Traducción del inglés' : 'Google review'}</small>
-      <a class="ebs-source" href="${source}" target="_blank" rel="noopener noreferrer">${es ? 'Ver reseña original' : 'Read original review'}</a></div>`).join('')}
+      <a class="ebs-source" href="${source}" target="_blank" rel="noopener noreferrer">${profileLink ? (es ? 'Ver reseñas en Google' : 'See reviews on Google') : (es ? 'Ver reseña original' : 'Read original review')}</a></div>`).join('')}
       ${pager('reviews', reviews.length, reviews.map(r => r[0]), es)}</div></div></section>`;
   }
 
