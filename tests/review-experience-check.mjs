@@ -6,13 +6,28 @@ const reviews = new JSDOM(readFileSync('reviews.html','utf8')).window.document;
 assert.equal(home.querySelectorAll('#customer-feedback .customer-quote').length,3);
 assert.equal(home.querySelector('.hero').nextElementSibling.id,'team');
 assert.ok(home.querySelector('#project-updates').compareDocumentPosition(home.querySelector('#customer-feedback')) & 4);
-assert.equal(reviews.querySelectorAll('#customer-feedback .customer-quote').length,11);
-const sources=[...reviews.querySelectorAll('#customer-feedback .review-source-link')].map(a=>a.href);
-assert.equal(new Set(sources).size,11);
-for (const link of reviews.querySelectorAll('#customer-feedback .review-source-link')) {
-  const reviewId = link.closest('.customer-quote').dataset.reviewId;
-  assert(link.href.startsWith('https://maps.app.goo.gl/') || link.href === 'https://www.google.com/maps/reviews/data=!4m4!14m3!1m2!2m1!1s' + reviewId);
+assert.equal(reviews.querySelectorAll('#customer-feedback .customer-quote').length,12);
+const profileUrl='https://maps.google.com/maps?cid=7795189015929654933';
+const recentIds=new Set(['review-pavlo-mykhaylenko','review-cam-epps']);
+const links=[...reviews.querySelectorAll('#customer-feedback .review-source-link')];
+assert.equal(links.length,12);
+assert.equal(new Set(links.map(a=>a.href).filter(href=>href!==profileUrl)).size,10);
+for (const link of links) {
+  const card = link.closest('.customer-quote');
+  const reviewId = card.dataset.reviewId;
+  if (recentIds.has(card.id)) {
+    assert.equal(link.href,profileUrl);
+    assert.equal(link.dataset.en,'See reviews on Google ↗');
+    assert.equal(link.dataset.es,'Ver reseñas en Google ↗');
+    assert(card.querySelector('footer span').textContent.includes('★★★★★'));
+  } else {
+    assert(link.href.startsWith('https://maps.app.goo.gl/') || link.href === 'https://www.google.com/maps/reviews/data=!4m4!14m3!1m2!2m1!1s' + reviewId);
+  }
 }
+assert(reviews.querySelector('.review-summary').textContent.includes('12 Google reviews'));
+assert(reviews.querySelector('.review-summary').textContent.includes('December 28, 2026'));
+assert(reviews.getElementById('review-cam-epps').querySelector('blockquote').textContent.includes('diamond expansion lines'));
+assert(reviews.getElementById('review-pavlo-mykhaylenko').querySelector('blockquote').textContent.includes('professional workers'));
 for (const name of ['review-andres-londono','review-emily-beshay','review-jessica-tollison']) {
   const card=reviews.getElementById(name);
   const full=card.querySelector('details blockquote');
