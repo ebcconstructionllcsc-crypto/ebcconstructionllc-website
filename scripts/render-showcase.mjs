@@ -1,3 +1,4 @@
+import {enhanceLocalPage} from './upstate-concrete.mjs';
 import fs from 'node:fs';
 import {journalReels,reelStyle} from './facebook-reels.mjs';
 import path from 'node:path';
@@ -246,7 +247,7 @@ ${stylesheet}${updates?reelStyle:""}${home?'<link rel="stylesheet" href="./asset
   }
   for (const [slug, page] of Object.entries(catalog)) {
     if (!/^[a-z0-9-]+$/.test(slug)) throw new Error('Invalid page name '+slug);
-    fs.writeFileSync(path.join(output,slug+'.html'),pageHtml(slug,page) + (slug === 'index' || slug === 'projects' ? '\n' : ''));
+    fs.writeFileSync(path.join(output,slug+'.html'),enhanceLocalPage(slug, pageHtml(slug,page)) + (slug === 'index' || slug === 'projects' ? '\n' : ''));
   }
   // Keep older shared homepage links, including their query strings and fragments.
   for (const alias of ['signature','legacy']) {
