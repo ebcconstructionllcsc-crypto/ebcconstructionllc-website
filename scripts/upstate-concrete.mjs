@@ -83,7 +83,7 @@ const pair = (en,es) => '<span lang="en">'+escape(en)+'</span><span lang="es">'+
 const style = `<style>
 .ebc-local{background:#181818;color:#faf8f1;padding:clamp(32px,5vw,74px) 6vw;font:400 1rem/1.65 system-ui,sans-serif}
 .ebc-local>div{max-width:1120px;margin:auto}.ebc-local h2{color:inherit;font:600 clamp(1.5rem,3vw,2.4rem)/1.18 system-ui,sans-serif;margin:0 0 1rem}
-.ebc-local p{max-width:70ch;margin:0 0 1rem;color:inherit}.ebc-local nav,.ebc-local li{display:flex;flex-wrap:wrap;gap:4px 22px}
+.ebc-local p{max-width:44rem;margin:0 0 1rem;color:inherit}.ebc-local nav,.ebc-local li{display:flex;flex-wrap:wrap;gap:4px 22px}
 .ebc-local a{color:#f0ce85;display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .ebc-local a:hover,.ebc-local a:focus-visible{color:white}.ebc-local ul{padding:0;margin:1rem 0 0}
 .ebc-local li{border-top:1px solid #ffffff30;padding:.4rem 0}.ebc-local li a:first-child{font-weight:700}
