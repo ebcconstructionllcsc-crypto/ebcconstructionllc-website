@@ -744,7 +744,7 @@ window.EBCSections = (() => {
     return `<footer class="ec-footer"><div class="ec-footer-inner"><div class="ec-footer-cols">
       <a class="ec-footer-brand" href="#home" aria-label="${t('EBC Construction LLC home','Inicio de EBC Construction LLC')}"><img alt="EBC Construction LLC" src="${window.ebcPhoto('logo.png')}" loading="lazy"></a>
       <div><h3>${t('Navigation','Navegación')}</h3><nav aria-label="${t('Footer navigation','Navegación del pie de página')}">${pages.map(([id,en,sp])=>'<a href="#'+id+'">'+t(en,sp)+'</a>').join('')}</nav></div>
-      <div><h3>${t('Contact','Contacto')}</h3><div class="ec-foot-contact"><a data-action="call_click" href="tel:+18644502954">${icon('phone')}(864) 450-2954</a><a href="mailto:${email}">${icon('email')}${email}</a></div></div>
+      <div><h3>${t('Contact','Contacto')}</h3><div class="ec-foot-contact"><a data-action="call_click" href="tel:+18644502954">${icon('phone')}<span>Edgar · ${t('Owner','Propietario')}<br>(864) 450-2954</span></a><a data-action="call_click" href="tel:+17165315503">${icon('phone')}<span>Jarret · ${t('Sales','Ventas')}<br>(716) 531-5503</span></a><a href="mailto:${email}">${icon('email')}${email}</a></div></div>
       <div><h3>${t('Social','Redes')}</h3><div class="ec-foot-social">${social.map(([key,name,url])=>'<a href="'+url+'" aria-label="'+name+'" title="'+name+'" target="_blank" rel="noopener">'+icon(key)+'</a>').join('')}</div></div>
     </div><div class="ec-foot-bottom">© 2026 EBC Construction LLC. ${t('All rights reserved.','Todos los derechos reservados.')} <a href="./estimate-request.html#estimate-form">${t('Detailed estimate form','Formulario detallado')}</a></div></div></footer>`;
   }
