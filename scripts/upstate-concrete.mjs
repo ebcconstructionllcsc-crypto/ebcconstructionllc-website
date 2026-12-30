@@ -3,6 +3,10 @@ const cities = {
   'greer-sc':'Greer', 'greenville-sc':'Greenville', 'spartanburg-sc':'Spartanburg'
 };
 const services = {
+  'story-anderson-cali':['Watch the Anderson pour','Ver el colado en Anderson'],
+  'story-walkway':['See a walkway project','Ver una banqueta'],
+  'concrete-steps':['Concrete steps','Escalones de concreto'],
+  'grading-excavation':['Grading and excavation','Nivelación y excavación'],
   'concrete-driveways':['Concrete driveways','Entradas de concreto'],
   'driveway-extensions':['Driveway extensions','Ampliaciones de entradas'],
   'concrete-patios':['Concrete patios','Patios de concreto'],
@@ -20,6 +24,55 @@ const areas = {
   'Laurens County':[], 'Union County':[], 'Abbeville County':[], 'Greenwood County':[]
 };
 const config = {
+  'anderson-sc': [
+    'Concrete Driveways in Anderson, SC', 'Entradas de concreto en Anderson, SC',
+    'See EBC placing concrete on a project in Anderson, SC. Explore diamond joints and request a free estimate for a new driveway or extension.',
+    'From the pour to the pattern in Anderson', 'Del colado al diseño en Anderson',
+    'The Anderson Cali video shows our crew placing and leveling wet concrete. To see how a diamond pattern looks on a finished surface, open the separate driveway gallery. For an estimate, send a photo from the street and one looking back from the garage.',
+    'El video Anderson Cali muestra a la cuadrilla colocando y nivelando el concreto. La galería de otra entrada muestra las juntas en diamante sobre la superficie terminada. Para el estimado, envía una foto desde la calle y otra desde el garaje.',
+    ['story-anderson-cali','story-large-diamond-driveway','concrete-driveways']
+  ],
+  'duncan-sc': [
+    'Concrete Driveway Extensions in Duncan, SC','Ampliaciones de entradas en Duncan, SC',
+    'Need parking beside an existing driveway in Duncan, SC? See how EBC plans a concrete extension around gates, garage access and drainage.',
+    'Where will the car doors open?', '¿Dónde se abrirán las puertas del auto?',
+    'Park in your usual spot and open the doors. Note where they reach relative to the edge of the concrete. A photo showing that edge, the garage corner and any nearby fence helps us compare a wider entrance with a separate parking pad.',
+    'Estaciona el auto donde acostumbras y abre las puertas. Observa hasta dónde llegan respecto al borde del concreto. Una foto del borde, la esquina del garaje y la cerca nos ayuda a comparar una ampliación con una plataforma lateral.',
+    ['driveway-extensions','concrete-slabs','story-driveway']
+  ],
+  'easley-sc': [
+    'Concrete Patios & Walkways in Easley, SC','Patios y banquetas de concreto en Easley, SC',
+    'Plan a backyard concrete patio or walkway in Easley, SC. Compare layout options and show EBC the grade between your back door and yard.',
+    'Plan the route from the door to the yard','Planea el paso de la puerta al jardín',
+    'Use a garden hose to outline a curved walkway or the edge of your patio. Walk the route with a chair or a wheelbarrow to check the turns. A side photo showing the door sill and the lawn helps us see where to check the elevation on site.',
+    'Usa una manguera para marcar la curva de una banqueta o el borde del patio. Recorre el paso con una silla o una carretilla para comprobar los giros. Una foto lateral del umbral y el césped nos ayuda a identificar dónde medir los niveles en la visita.',
+    ['concrete-patios','concrete-walkways','story-patio']
+  ],
+  'fountain-inn-sc': [
+    'Concrete Slabs & Patios in Fountain Inn, SC','Losas y patios en Fountain Inn, SC',
+    'Request an estimate for a concrete slab or patio in Fountain Inn, SC. Share your project address, planned use and layout with EBC.',
+    'Patio today or a building pad?', '¿Patio o base para una construcción?',
+    'For outdoor seating, mark the table and chairs with room to walk around them. For a shed or workshop, send the building plans and base requirements before we quote the slab. Include the street address so we can identify the site in Greenville or Laurens County.',
+    'Para un patio, marca la mesa y las sillas con espacio para circular. Si planeas una bodega o taller, comparte los planos y requisitos de la base antes de cotizar la losa. Incluye la dirección para ubicar el terreno en el condado de Greenville o Laurens.',
+    ['concrete-slabs','concrete-patios','story-patio']
+  ],
+  'inman-sc': [
+    'Concrete Driveway Replacement in Inman, SC','Reemplazo de entradas de concreto en Inman, SC',
+    'Discuss concrete driveway removal, replacement and access in Inman, SC. EBC reviews the existing surface and the work needed before a new pour.',
+    'What needs to come out?', '¿Qué hay que retirar?',
+    'Photograph the whole driveway first, then show any sunken sections, broken edges and spots where water stands. Mark the sections you hope to keep. During the visit we can compare the removal area, equipment access and tie-ins to the garage and walkway.',
+    'Fotografía la entrada completa y luego las zonas hundidas, los bordes rotos y los charcos. Marca qué partes quieres conservar. En la visita revisamos el área de demolición, el acceso de maquinaria y las uniones con el garaje y la banqueta.',
+    ['concrete-driveways','grading-excavation','concrete-walkways']
+  ],
+  'travelers-rest-sc': [
+    'Concrete Walkways & Steps in Travelers Rest, SC','Banquetas y escalones en Travelers Rest, SC',
+    'Connect a driveway, porch and yard with a concrete walkway in Travelers Rest, SC. Explore EBC projects and request a free site estimate.',
+    'Connect the driveway to the porch','Conecta la entrada con el porche',
+    'Show both ends of the path in one photo if possible. A second view from the side helps us see changes in height. Tell us whether the route needs to accommodate a stroller, garden cart or other equipment so we can discuss width, turns and steps.',
+    'Procura mostrar ambos extremos del camino en una foto. Una vista lateral ayuda a apreciar los desniveles. Indica si necesitas pasar con carriola, carrito de jardín u otro equipo para revisar el ancho, los giros y los escalones.',
+    ['concrete-walkways','concrete-steps','story-walkway']
+  ],
+
   index: [
     'Concrete Contractor in Greer & Upstate SC', 'Contratista de concreto en Greer y el Upstate de SC',
     'EBC builds concrete driveways, patios, slabs and walkways in Greer, Greenville and Spartanburg, SC. See California Style finishes and request a free estimate.',
@@ -95,7 +148,7 @@ export function enhanceLocalPage(slug, html) {
   if (!Object.hasOwn(config,slug)) return html;
   const [en,es,description,h,hs,copy,copyEs,links]=config[slug];
   const title=escape(en)+' | EBC Construction LLC';
-  const nearby=cities[slug] ? '' : Object.entries(cities).map(([key,name])=>link(key,name+', SC')).join('');
+  const nearby=slug.endsWith('-sc') ? '' : Object.entries(cities).map(([key,name])=>link(key,name+', SC')).join('');
   const directory=slug==='service-areas' ? '<ul>'+Object.entries(areas).map(([county,towns])=>
     '<li>'+[county,...towns].map(place=>link(route(place),place)).join('')+'</li>').join('')+'</ul>' : '';
   const guide='<section class="ebc-local" aria-labelledby="local-heading"><div><h2 id="local-heading">'+pair(h,hs)+'</h2><p>'+pair(copy,copyEs)+'</p><nav aria-labelledby="local-heading">'+nearby+
