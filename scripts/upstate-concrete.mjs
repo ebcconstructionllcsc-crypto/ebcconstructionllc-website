@@ -3,6 +3,7 @@ const featuredCities = {
   'greer-sc':'Greer', 'greenville-sc':'Greenville', 'spartanburg-sc':'Spartanburg', 'anderson-sc':'Anderson'
 };
 const cities = {
+  'simpsonville-sc':'Simpsonville', 'mauldin-sc':'Mauldin', 'lyman-sc':'Lyman', 'woodruff-sc':'Woodruff', 'gaffney-sc':'Gaffney', 'pickens-sc':'Pickens', 'seneca-sc':'Seneca', 'clemson-sc':'Clemson',
   ...featuredCities, 'duncan-sc':'Duncan', 'easley-sc':'Easley', 'fountain-inn-sc':'Fountain Inn',
   'inman-sc':'Inman', 'travelers-rest-sc':'Travelers Rest'
 };
@@ -41,6 +42,70 @@ const areas = {
   'Laurens County':[], 'Union County':[], 'Abbeville County':[], 'Greenwood County':[]
 };
 const config = {
+  'simpsonville-sc': [
+    'Concrete Walkways in Simpsonville, SC','Banquetas de concreto en Simpsonville, SC',
+    'Plan a front walk or side path in Simpsonville, SC. View an EBC walkway and request a free estimate for a straight or curved concrete route.',
+    'A front walk that follows the way you arrive','Un camino que siga tu recorrido diario',
+    'Where do passengers step out of the car? Start the walkway there and follow the route to the porch. Mark the outside edge of each turn and where the gate swings. A photo from the driveway helps us compare a direct path with a curve around the planting bed.',
+    '¿Dónde bajan los pasajeros del auto? Marca desde ahí el camino hasta el porche, el exterior de cada curva y el espacio que ocupa el portón al abrirse. Una foto desde la entrada nos ayuda a comparar un trazo recto con una curva alrededor de la jardinera.',
+    ['concrete-walkways','story-walkway','concrete-steps']
+  ],
+  'mauldin-sc': [
+    'Concrete Patio Extensions in Mauldin, SC','Ampliación de patios en Mauldin, SC',
+    'Expand an existing concrete patio in Mauldin, SC. Compare a dining area with a wider exit to the yard and send EBC your dimensions for a free estimate.',
+    'Make room around the table','Deja espacio alrededor de la mesa',
+    'Set the table where you want it and pull the chairs out. Mark the path from the kitchen door to the yard while the chairs are in use. If that path runs off the slab, measure the extra strip separately from the existing patio so we can price the addition.',
+    'Coloca la mesa donde la quieres y separa las sillas como si estuvieran ocupadas. Marca el paso de la cocina al jardín. Si el paso queda fuera de la losa, mide esa franja aparte del patio existente para que podamos cotizar la ampliación.',
+    ['concrete-patios','story-patio','california-style-patios']
+  ],
+  'lyman-sc': [
+    'Concrete Parking Pads in Lyman, SC','Estacionamientos de concreto en Lyman, SC',
+    'Plan a concrete parking pad or wider driveway in Lyman, SC. EBC reviews vehicle access, the existing driveway edge and the space alongside your home.',
+    'Side parking or a wider driveway?','¿Estacionamiento lateral o entrada más ancha?',
+    'If a second car blocks the garage, mark a side space with the first car still parked. Check the turn into that space and the narrowest point beside the house. Share both widths and tell us what you plan to park there, especially if it is a truck or trailer.',
+    'Si el segundo auto bloquea el garaje, marca un espacio lateral con el primero todavía estacionado. Revisa el giro y el punto más angosto junto a la casa. Comparte ambos anchos e indica si ahí estacionarás un auto, una camioneta o un remolque.',
+    ['driveway-extensions','story-extension','concrete-slabs']
+  ],
+  'woodruff-sc': [
+    'Concrete Driveways in Woodruff, SC','Entradas de concreto en Woodruff, SC',
+    'Considering a gravel-to-concrete driveway in Woodruff, SC? EBC reviews the base, entrance width and drainage before estimating the work.',
+    'Measuring a driveway that changes width','Cómo medir una entrada de ancho variable',
+    'For a long gravel drive, separate the straight run, the flare at the road and the parking area at the house. Give us the length and end widths of each section. Photos of ruts or washouts help us choose where to inspect the existing gravel before we estimate base preparation.',
+    'Divide la entrada de grava en el tramo recto, la parte que se abre hacia la calle y el estacionamiento junto a la casa. Anota el largo y el ancho de ambos extremos de cada sección. Las fotos de surcos o deslaves nos ayudan a decidir dónde revisar la base antes de cotizar.',
+    ['concrete-driveways','grading-excavation','story-driveway']
+  ],
+  'gaffney-sc': [
+    'Concrete Slabs in Gaffney, SC','Losas de concreto en Gaffney, SC',
+    'Request an EBC estimate for a shed or equipment slab in Gaffney, SC. Share the footprint, intended use and delivery access for a site review.',
+    'Match the slab to the equipment','Una losa adecuada para tu equipo',
+    'For a prefabricated shed, send the base drawing from the supplier. Roof dimensions can include overhangs, so they may differ from the footprint. For equipment storage, include the equipment weight, the door location and whether you want a separate concrete apron outside.',
+    'Si la bodega es prefabricada, envía el plano de la base del proveedor. Las medidas del techo pueden incluir aleros y diferir de las de la base. Para guardar equipo, incluye su peso, la posición de la puerta y si deseas una plataforma exterior de concreto.',
+    ['concrete-slabs','story-backyard-slab-20261108','grading-excavation']
+  ],
+  'pickens-sc': [
+    'Concrete Patios & Grading in Pickens, SC','Patios y nivelación en Pickens, SC',
+    'Plan a concrete patio on a sloping lot in Pickens, SC. EBC reviews elevation changes, drainage and equipment access before quoting the work.',
+    'Show both sides of a sloped patio site','Muestra ambos lados del terreno inclinado',
+    'Mark the four corners of the proposed patio. Take one photo looking uphill toward the house and another from the door looking out. Include downspouts and the lowest corner. These views help us plan what to measure on site and discuss grading or a retaining wall if needed.',
+    'Marca las cuatro esquinas del patio. Toma una foto cuesta arriba hacia la casa y otra desde la puerta hacia afuera. Incluye las bajantes y la esquina más baja. Así podemos planear las mediciones y evaluar si hace falta nivelar o construir un muro de contención.',
+    ['concrete-patios','grading-excavation','retaining-walls','story-walls']
+  ],
+  'seneca-sc': [
+    'Concrete Steps & Walkways in Seneca, SC','Escalones y banquetas en Seneca, SC',
+    'Connect a porch, driveway and side yard in Seneca, SC. View EBC concrete walkway work and ask for an estimate for steps, landings or a new path.',
+    'Where should the landing end?','¿Hasta dónde debe llegar el descanso?',
+    'Open the exterior door and photograph the space it sweeps across. Show the top and bottom of the existing steps in a side view. If the walkway turns immediately after the last step, include the corner so we can review the landing and the path together.',
+    'Abre la puerta exterior y fotografía el espacio que ocupa al girar. Desde un costado, muestra el primer y el último escalón. Si el camino cambia de dirección al bajar, incluye la esquina para que podamos revisar el descanso y la banqueta juntos.',
+    ['concrete-steps','concrete-walkways','story-walkway']
+  ],
+  'clemson-sc': [
+    'Concrete & Paver Patios in Clemson, SC','Patios de concreto y adoquines en Clemson, SC',
+    'Compare poured concrete and paver patios in Clemson, SC. Review surface options, transitions to existing paths and access with EBC Construction.',
+    'Compare two finishes on the same layout','Compara dos acabados con el mismo diseño',
+    'Outline one patio footprint and mark the edge that meets the existing walk. For a poured surface, consider how the joint pattern will meet that edge. For pavers, choose a border and a laying pattern. Send the same measurements for both options so the estimates cover the same area.',
+    'Traza un solo patio y marca la unión con la banqueta. Para concreto, piensa cómo llegarán las juntas a ese borde. Para adoquines, elige el remate y el patrón de colocación. Envíanos las mismas medidas para comparar los dos presupuestos sobre la misma superficie.',
+    ['concrete-patios','pavers','story-patio']
+  ],
   'duncan-sc': [
     'Concrete Driveway Extensions in Duncan, SC','Ampliaciones de entradas en Duncan, SC',
     'Need parking beside an existing driveway in Duncan, SC? See how EBC plans a concrete extension around gates, garage access and drainage.',
