@@ -41,7 +41,149 @@ const areas = {
   'Oconee County':['Seneca'], 'Cherokee County':['Gaffney'],
   'Laurens County':[], 'Union County':[], 'Abbeville County':[], 'Greenwood County':[]
 };
+const counties = Object.fromEntries(Object.keys(areas).map(name=>[name.toLowerCase().replaceAll(' ','-')+'-sc',name]));
+const extraTowns = {"greenville-county-sc": ["Greer", "Greenville"], "spartanburg-county-sc": ["Greer", "Spartanburg"], "anderson-county-sc": ["Clemson"], "laurens-county-sc": ["Fountain Inn"]};
 const config = {
+  "greenville-county-sc": [
+    "Concrete Contractor in Greenville County, SC",
+    "Contratista de concreto en el condado de Greenville, SC",
+    "Compare a parking pad and a full driveway extension for your home in Greenville County, SC. See EBC’s concrete work and request a free estimate.",
+    "Can a second car fit beside the driveway?",
+    "¿Cabe otro auto junto a la entrada?",
+    "For a driveway extension in Taylors or Five Forks, park where you normally would and open the doors. Measure from the edge of the concrete to the nearest obstacle at both ends. Show us the walkway, mailbox and any area where water collects so we can compare a full extension with a shorter parking pad.",
+    "Para ampliar una entrada en Taylors o Five Forks, estaciona el auto como de costumbre y abre las puertas. Mide desde el borde del concreto hasta el obstáculo más cercano en ambos extremos. Muéstranos el camino peatonal, el buzón y los charcos para comparar una ampliación completa con un espacio corto de estacionamiento.",
+    [
+        "driveway-extensions",
+        "story-extension",
+        "concrete-driveways"
+    ]
+],
+  "spartanburg-county-sc": [
+    "Concrete Driveways & Slabs in Spartanburg County, SC",
+    "Entradas y losas de concreto en el condado de Spartanburg, SC",
+    "Need more room to turn into your garage in Spartanburg County, SC? Explore concrete driveways and slabs with EBC and get a free estimate.",
+    "Plan the turn into your garage",
+    "Planea el giro hacia la cochera",
+    "If backing out takes several turns, a wider apron near the garage may help more than widening the whole drive. For a project in Boiling Springs or nearby, send a photo looking out from the garage and mark where the rear tires leave the pavement.",
+    "Si necesitas varias maniobras para salir, quizá baste con ampliar la entrada frente a la cochera. Para una obra en Boiling Springs o sus alrededores, envíanos una foto desde la cochera hacia afuera y marca dónde se salen las llantas traseras del pavimento.",
+    [
+        "concrete-driveways",
+        "story-driveway",
+        "concrete-slabs"
+    ]
+],
+  "anderson-county-sc": [
+    "Decorative Concrete Driveways in Anderson County, SC",
+    "Entradas de concreto decorativo en el condado de Anderson, SC",
+    "Watch EBC pour an Anderson driveway and compare straight and diamond joint layouts for your concrete driveway in Anderson County, SC.",
+    "Compare two layouts on the same driveway",
+    "Compara dos diseños para la misma entrada",
+    "Watch the Anderson driveway pour below. To compare a straight grid with a diamond pattern, send a photo facing the garage and the widths at the street and garage. Point out any section that will stay so we can plan how the new lines meet the existing concrete.",
+    "Mira el colado de una entrada en Anderson. Para comparar una cuadrícula recta con un diseño en diamante, envía una foto hacia la cochera y el ancho de la entrada en la calle y en la cochera. Indica qué parte se conserva para planear cómo unir ambos diseños.",
+    [
+        "story-anderson-cali",
+        "california-style",
+        "concrete-driveways"
+    ]
+],
+  "pickens-county-sc": [
+    "Concrete Patios & Steps in Pickens County, SC",
+    "Patios y escalones de concreto en el condado de Pickens, SC",
+    "Plan a concrete patio on sloping ground in Pickens County, SC. Explore patio and step options and request a free estimate from EBC.",
+    "Where will you step off the patio?",
+    "¿Por dónde bajarás del patio?",
+    "Mark the patio corners and the route to the yard. Take a side photo that shows the back door, the ground at the far edge and any existing steps. If one corner drops away, that view helps us compare a smaller level patio with a larger layout that includes steps.",
+    "Marca las esquinas del patio y la salida al jardín. Toma una foto lateral que muestre la puerta trasera, el terreno al fondo y los escalones existentes. Si hay un desnivel en una esquina, podremos comparar un patio pequeño a un solo nivel con uno más amplio con escalones.",
+    [
+        "concrete-patios",
+        "story-patio",
+        "concrete-steps"
+    ]
+],
+  "oconee-county-sc": [
+    "Concrete Walkways & Steps in Oconee County, SC",
+    "Caminos y escalones de concreto en el condado de Oconee, SC",
+    "Connect your parking area to the porch in Oconee County, SC. See a concrete walkway project and plan steps and landings with EBC.",
+    "Connect the parking area to the porch",
+    "Conecta el estacionamiento con el porche",
+    "Trace the route you use when carrying groceries. Include any gate, downspout or sharp bend in your photos. Measure the narrowest opening and show where the path meets the porch so we can discuss the walkway width and the space for a landing.",
+    "Marca el recorrido que haces al llevar las compras. Incluye en las fotos los portones, las bajantes y las curvas cerradas. Mide el paso más angosto y muestra la llegada al porche para definir el ancho del camino y el espacio para un descanso.",
+    [
+        "concrete-walkways",
+        "story-walkway",
+        "concrete-steps"
+    ]
+],
+  "cherokee-county-sc": [
+    "Concrete Slabs & Site Preparation in Cherokee County, SC",
+    "Losas de concreto y preparación del terreno en el condado de Cherokee, SC",
+    "Planning a concrete slab for a storage building in Cherokee County, SC? See what to measure for a free site preparation and slab estimate.",
+    "Before you order a storage building",
+    "Antes de pedir una bodega",
+    "Check whether the quoted dimensions describe the roof or the base. Send the floor plan, the door location and a picture of the delivery route. For a slab estimate, we will also need any foundation requirements supplied by the building manufacturer.",
+    "Confirma si las medidas cotizadas corresponden al techo o a la base. Envíanos el plano, la ubicación de la puerta y una foto del acceso para la entrega. Para estimar la losa también necesitamos las especificaciones de cimentación que indique el fabricante.",
+    [
+        "concrete-slabs",
+        "story-backyard-slab-20261108",
+        "grading-excavation"
+    ]
+],
+  "laurens-county-sc": [
+    "Concrete Driveway Extensions in Laurens County, SC",
+    "Ampliaciones de entradas de concreto en el condado de Laurens, SC",
+    "Make room for parking beside your gate in Laurens County, SC. See an EBC driveway extension and request a free concrete estimate.",
+    "Keep a clear path to the side gate",
+    "Deja libre el paso al portón lateral",
+    "Mark the proposed parking space and swing the gate all the way open. Photograph the space from both sides of the gate. Include the distance from the driveway to the fence and tell us whether a trailer also needs to pass through.",
+    "Marca el nuevo estacionamiento y abre el portón por completo. Toma fotos desde ambos lados del portón. Incluye la distancia de la entrada a la cerca y dinos si también debe pasar un remolque.",
+    [
+        "driveway-extensions",
+        "story-extension",
+        "concrete-walkways"
+    ]
+],
+  "union-county-sc": [
+    "Concrete Slabs & Parking Pads in Union County, SC",
+    "Losas y estacionamientos de concreto en el condado de Union, SC",
+    "Plan a concrete parking pad for a trailer or RV in Union County, SC. Learn which dimensions to send EBC for a free estimate.",
+    "Separate the parking pad from the approach",
+    "Distingue el estacionamiento del acceso",
+    "For an RV or trailer pad, give us the parked length including the hitch and tell us what will use the slab. Measure the approach separately. A photo of the turn from the driveway helps us identify where extra maneuvering space may be needed.",
+    "Para una casa rodante o un remolque, indica el largo total con el enganche y qué vehículos usarán la losa. Mide el acceso por separado. Una foto del giro desde la entrada ayuda a identificar dónde podría faltar espacio para maniobrar.",
+    [
+        "concrete-slabs",
+        "story-driveway",
+        "driveway-extensions"
+    ]
+],
+  "abbeville-county-sc": [
+    "Concrete Driveways & Grading in Abbeville County, SC",
+    "Entradas de concreto y nivelación en el condado de Abbeville, SC",
+    "Paving a long gravel driveway in Abbeville County, SC? Divide the work into phases and request a concrete and grading estimate from EBC.",
+    "Price a long driveway in sections",
+    "Cotiza una entrada larga por tramos",
+    "Split a gravel drive into the entrance, straight runs, bends and parking area. Note each length and width separately. Mark which sections you want paved first and share a photo of any rut that returns after rain so we can discuss preparation for each phase.",
+    "Divide la entrada de grava en acceso, rectas, curvas y estacionamiento. Anota el largo y ancho de cada tramo. Marca qué partes quieres pavimentar primero y envía fotos de los surcos que reaparecen con la lluvia para revisar la preparación de cada etapa.",
+    [
+        "concrete-driveways",
+        "story-driveway",
+        "grading-excavation"
+    ]
+],
+  "greenwood-county-sc": [
+    "Concrete & Paver Patios in Greenwood County, SC",
+    "Patios de concreto y adoquines en el condado de Greenwood, SC",
+    "Compare concrete and pavers for a patio extension in Greenwood County, SC. See EBC patio work and request a free estimate.",
+    "Extend a patio without losing the garden path",
+    "Amplía el patio sin perder el paso al jardín",
+    "Set out your table and pull the chairs back. Mark a walking route around them to the garden. Send the dimensions of the old patio and the added space separately, plus a close photo of the edge where the two surfaces will meet.",
+    "Coloca la mesa y retira las sillas como si fueras a sentarte. Marca un paso alrededor hacia el jardín. Envía por separado las medidas del patio actual y de la ampliación, junto con una foto del borde donde se unirán las dos superficies.",
+    [
+        "concrete-patios",
+        "story-patio",
+        "pavers"
+    ]
+],
   'simpsonville-sc': [
     'Concrete Walkways in Simpsonville, SC','Banquetas de concreto en Simpsonville, SC',
     'Plan a front walk or side path in Simpsonville, SC. View an EBC walkway and request a free estimate for a straight or curved concrete route.',
@@ -346,6 +488,7 @@ const projectType = {
   landscaping:'landscaping', welding:'welding'
 };
 function estimateLink(slug) {
+  if (counties[slug]) return '<a class="ebc-quote" href="./contact.html?location='+encodeURIComponent(counties[slug]+', SC')+'#estimate-form">'+pair('Request a free estimate','Pide un estimado gratis')+'</a>';
   if (!cities[slug] && !projectType[slug]) return '';
   const query=cities[slug] ? 'area='+slug : 'service='+projectType[slug]+'&amp;interest='+slug;
   return '<a class="ebc-quote" href="./contact.html?'+query+'#estimate-form">'+pair('Request a free estimate','Pide un estimado gratis')+'</a>';
@@ -363,12 +506,12 @@ function localData(slug, html, en, description) {
       return start+'\n'+JSON.stringify(org,null,2)+'\n'+end;
     });
   }
-  if (!cities[slug] && !projectType[slug]) return html;
+  if (!counties[slug] && !cities[slug] && !projectType[slug]) return html;
   const url=origin+slug+'.html';
   const data={
     '@context':'https://schema.org','@type':'Service','@id':url+'#service',url,
     name:en, description,provider:{'@type':'HomeAndConstructionBusiness','@id':business,name:'EBC Construction LLC',url:origin},
-    areaServed:cities[slug]?{'@type':'City',name:cities[slug]+', SC'}:Object.values(featuredCities).map(city=>({'@type':'City',name:city+', SC'}))
+    areaServed:counties[slug]?{'@type':'AdministrativeArea',name:counties[slug]+', SC'}:cities[slug]?{'@type':'City',name:cities[slug]+', SC'}:Object.values(featuredCities).map(city=>({'@type':'City',name:city+', SC'}))
   };
   return html.replace('</head>','<script type="application/ld+json">'+JSON.stringify(data).replaceAll('<','\\u003c')+'</script></head>');
 }
@@ -387,11 +530,11 @@ export function enhanceLocalPage(slug, html) {
   if (!Object.hasOwn(config,slug)) return html;
   const [en,es,description,h,hs,copy,copyEs,links]=config[slug];
   const title=escape(en)+' | EBC Construction LLC';
-  const nearby=cities[slug] ? '' : Object.entries(featuredCities).map(([key,name])=>link(key,name+', SC')).join('');
+  const nearby=counties[slug] ? [...(extraTowns[slug]||[]),...areas[counties[slug]]].map(name=>link(route(name),name+', SC')).join('') : cities[slug] ? '' : Object.entries(featuredCities).map(([key,name])=>link(key,name+', SC')).join('');
   const directory=slug==='service-areas' ? '<ul>'+Object.entries(areas).map(([county,towns])=>
     '<li>'+[county,...towns].map(place=>link(route(place),place)).join('')+'</li>').join('')+'</ul>' : '';
-  const guide='<section class="ebc-local" aria-labelledby="local-heading"><div><h2 id="local-heading">'+pair(h,hs)+'</h2><p>'+pair(copy,copyEs)+'</p><nav aria-labelledby="local-heading">'+nearby+
-    estimateLink(slug)+links.map(key=>'<a href="./'+key+'.html">'+pair(...services[key])+'</a>').join('')+
+  const guide='<section class="ebc-local" aria-labelledby="local-heading"><div><h2 id="local-heading">'+pair(h,hs)+'</h2><p>'+pair(copy,copyEs)+'</p><nav aria-labelledby="local-heading">'+(counties[slug]?'':nearby)+
+    estimateLink(slug)+(counties[slug]?nearby:'')+links.map(key=>'<a href="./'+key+'.html">'+pair(...services[key])+'</a>').join('')+
     (slug==='service-areas'?'':'<a href="./service-areas.html">'+pair('All service areas','Todas las zonas')+'</a>')+'</nav>'+directory+'</div></section>';
   const script=`<script type="module">
 const root=document.documentElement;
