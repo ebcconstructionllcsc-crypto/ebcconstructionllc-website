@@ -17,6 +17,32 @@ try {
   const entries=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match=>new URL(match[1]));
   const names=new Set(entries.map(url=>url.pathname.slice(1)||'index.html'));
   assert.equal(names.size,entries.length);
+  const sitemap = new JSDOM(read('sitemap.xml'), {contentType:'application/xml'}).window.document;
+  const videoNS = 'http://www.google.com/schemas/sitemap-video/1.1';
+  const clips = new Set();
+  for (const video of sitemap.getElementsByTagNameNS(videoNS,'video')) {
+    const field = name => video.getElementsByTagNameNS(videoNS,name)[0].textContent;
+    const url = new URL(video.parentElement.getElementsByTagName('loc')[0].textContent);
+    assert.match(url.pathname, /^\/story-[a-z0-9-]+\.html$/);
+    const page = new JSDOM(read(url.pathname.slice(1)), {url:url.href}).window.document;
+    const players = page.querySelectorAll('video[controls]');
+    assert.equal(players.length, 1, url.href);
+    assert.equal(field('content_loc'), players[0].src);
+    assert.equal(field('thumbnail_loc'), players[0].poster);
+    assert.equal(field('title'), players[0].getAttribute('aria-label'));
+    assert.equal(field('description'), page.querySelector('meta[name="description"]').content);
+    assert.ok(!clips.has(players[0].src), url.href);
+    clips.add(players[0].src);
+  }
+  assert.ok(clips.size >= 6, 'Expected the six original single-video stories');
+  for (const area of ['greer-sc','greenville-sc']) {
+    const page = new JSDOM(read(area+'.html'), {url:origin+'/'+area+'.html'}).window.document;
+    const quote = new URL(page.querySelector('.ebc-local .ebc-quote').href);
+    assert.equal(quote.searchParams.get('area'), area);
+    assert.equal(quote.searchParams.get('service'), 'driveway');
+    assert.equal(quote.hash, '#estimate-form');
+    assert.match(page.title, /Concrete Driveway/);
+  }
   for (const url of entries) {
     const name=url.pathname.slice(1)||'index.html';
     const html=read(name);

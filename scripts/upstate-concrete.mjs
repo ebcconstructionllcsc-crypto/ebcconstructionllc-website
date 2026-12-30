@@ -429,20 +429,20 @@ const config = {
     ['story-large-diamond-driveway','story-patio','anderson-cali']
   ],
   'greer-sc': [
-    'Concrete Contractor in Greer, SC','Contratista de concreto en Greer, SC',
-    'Based in Greer, SC, EBC builds and extends concrete driveways and patios. Compare broom finishes and diamond joints and request a free estimate.',
-    'Choosing a finish in Greer','Acabados para tu entrada en Greer',
-    'A broom finish describes the texture of the surface. California Style refers to the diamond joint pattern. If you are widening a driveway, a photo of the existing joints helps us plan how the new section will line up.',
-    'El escobillado define la textura de la superficie. El estilo California se distingue por sus juntas en diamante. Para ampliar una entrada, una foto de las juntas actuales nos ayuda a planear cómo alinear la sección nueva.',
-    ['concrete-driveways','driveway-extensions','concrete-patios','story-large-diamond-driveway']
+    'Concrete Driveway Paving in Greer, SC','Entradas de concreto en Greer, SC',
+    'Paving a gravel driveway or adding parking in Greer, SC? See a finished concrete driveway with diamond joints and request a free estimate from EBC.',
+    'From gravel to a concrete driveway in Greer','De grava a concreto en tu entrada en Greer',
+    'Measure the length from the street to the garage and the width at both ends. If you have gravel, show us any ruts or spots where water collects after rain. We can check the base on site and discuss surface texture and diamond joints.',
+    'Mide el largo desde la calle hasta la cochera y el ancho en ambos extremos. Si tienes grava, muéstranos los surcos o las zonas donde se acumula agua al llover. Durante la visita podemos revisar la base y hablar del acabado escobillado y los cortes en diamante.',
+    ['story-large-diamond-driveway','concrete-driveways','driveway-extensions','concrete-patios']
   ],
   'greenville-sc': [
-    'Concrete Contractor in Greenville, SC','Contratista de concreto en Greenville, SC',
-    'Plan a concrete patio, walkway or driveway extension in Greenville, SC. See EBC project photos and get a free estimate for your property.',
-    'Planning a Greenville patio extension','Cómo ampliar un patio en Greenville',
-    'Measure the existing patio and the extra space separately. A photo from the yard toward the back door shows the threshold, steps and downspouts. A second view of the side gate helps us estimate how to get materials into the yard.',
-    'Mide por separado el patio actual y la ampliación. Una foto desde el jardín hacia la puerta muestra el umbral, los escalones y las bajantes. Una imagen del portón lateral nos ayuda a estimar cómo introducir los materiales.',
-    ['concrete-patios','concrete-walkways','concrete-driveways','story-patio']
+    'Concrete Driveways & Patios in Greenville, SC','Entradas y patios de concreto en Greenville, SC',
+    'Need more parking or a larger patio in Greenville, SC? See concrete driveway and patio projects, compare extension options and get a free estimate from EBC.',
+    'How much wider should your Greenville driveway be?','¿Cuánto necesitas ampliar tu entrada en Greenville?',
+    'Park where you want the extra space and open the doors. Mark the new edge, then measure from the existing concrete to that line. Send a photo that shows the garage, the street and any downspouts. For a patio extension, include the back door and steps so we can see the change in height.',
+    'Estaciona el auto donde quieres ganar espacio y abre las puertas. Marca el nuevo borde y mide desde el concreto actual hasta esa línea. Envía una foto donde se vean la cochera, la calle y las bajantes. Para ampliar un patio, incluye la puerta trasera y los escalones para que podamos ver el desnivel.',
+    ['story-extension','concrete-driveways','driveway-extensions','concrete-patios','story-patio','concrete-walkways']
   ],
   'spartanburg-sc': [
     'Concrete Contractor in Spartanburg, SC','Contratista de concreto en Spartanburg, SC',
@@ -489,6 +489,10 @@ const projectType = {
 };
 function estimateLink(slug) {
   if (counties[slug]) return '<a class="ebc-quote" href="./contact.html?location='+encodeURIComponent(counties[slug]+', SC')+'#estimate-form">'+pair('Request a free estimate','Pide un estimado gratis')+'</a>';
+  // Keep the general city estimate in the hero. The lower guide is about driveway work.
+  if (slug==='greer-sc' || slug==='greenville-sc') {
+    return '<a class="ebc-quote" href="./contact.html?area='+slug+'&amp;service=driveway&amp;interest=concrete-driveways#estimate-form">'+pair('Get a free driveway estimate','Pide un estimado gratis para tu entrada')+'</a>';
+  }
   if (!cities[slug] && !projectType[slug]) return '';
   const query=cities[slug] ? 'area='+slug : 'service='+projectType[slug]+'&amp;interest='+slug;
   return '<a class="ebc-quote" href="./contact.html?'+query+'#estimate-form">'+pair('Request a free estimate','Pide un estimado gratis')+'</a>';

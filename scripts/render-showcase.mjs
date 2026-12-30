@@ -253,6 +253,18 @@ ${stylesheet}${updates?reelStyle:""}${home?'<link rel="stylesheet" href="./asset
   for (const alias of ['signature','legacy']) {
     fs.writeFileSync(path.join(output,alias+'.html'),'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>EBC Construction LLC</title><link rel="canonical" href="'+origin+'/"><script>location.replace("./index.html"+location.search+location.hash)</script><meta http-equiv="refresh" content="0;url=./index.html"></head><body><a href="./index.html">EBC Construction LLC</a></body></html>');
   }
-  const urls=Object.keys(catalog).map(slug=>'<url><loc>'+origin+'/'+(slug==='index'?'':slug+'.html')+'</loc></url>').join('\n');
-  fs.writeFileSync(path.join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls+'\n</urlset>\n');
+  // Only project stories with one inline video. Other pages reuse these clips in galleries.
+  function videoEntry(page) {
+    if (page.kind !== 'story' || page.videos?.length !== 1) return '';
+    const [video] = page.videos;
+    if (!video.src || !video.poster || !video.title?.[0] || !page.intro?.[0]) return '';
+    return '<video:video>' +
+      '<video:thumbnail_loc>'+escape(new URL(video.poster, origin).href)+'</video:thumbnail_loc>' +
+      '<video:title>'+escape(video.title[0])+'</video:title>' +
+      '<video:description>'+escape(page.intro[0])+'</video:description>' +
+      '<video:content_loc>'+escape(new URL(video.src, origin).href)+'</video:content_loc>' +
+      '</video:video>';
+  }
+  const urls=Object.entries(catalog).map(([slug,page])=>'<url><loc>'+origin+'/'+(slug==='index'?'':slug+'.html')+'</loc>'+videoEntry(page)+'</url>').join('\n');
+  fs.writeFileSync(path.join(output,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n'+urls+'\n</urlset>\n');
 }
